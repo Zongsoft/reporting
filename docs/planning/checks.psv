@@ -1,0 +1,2 @@
+日期|验证范围|结果|复核命令
+2026-12-21|F03 · 目录事务与候选包|隔离工作区内 Core 8.8.0、Data 8.3.0 和 SQLite 4.2.0 的 SHA-256 与候选包一致。.NET 11 Release 全部 631 项测试通过，覆盖环境事务拒绝、提交前后取消、写入与回滚双重故障只报告一次。|pwsh -File ./build/pack-framework.ps1 && dotnet test Zongsoft.Reporting.slnx -c Release --no-restore -m:2
