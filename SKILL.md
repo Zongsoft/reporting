@@ -1,6 +1,6 @@
 ---
 name: zongsoft-reporting-maintenance
-description: 维护 Reporting 的目录写入事务、SQLite 依赖与候选包验证，排查提交结果不确定、取消或回滚异常。
+description: 维护 Reporting 的目录写入事务、SQLite 依赖与回归测试，排查提交结果不确定、取消或回滚异常。
 ---
 
 # 目录事务
@@ -11,14 +11,14 @@ description: 维护 Reporting 的目录写入事务、SQLite 依赖与候选包�
 - 在终结请求被接受前，失败可调用 `RollbackAsync(error)`。回滚失败已包含业务异常，避免再次聚合。终结开始后依据 `Context.Completion` 判断，不能根据取消令牌推断已回滚。
 - 对照 [事务测试](storages/test/Catalogs/ReportRepositoryTests.Transactions.cs) 核实作用域、审计、预取消、提交后取消和双重异常。使用独立 SQLite 文件并从新连接检查实际数据。
 
-## 验证候选包
+## 验证依赖与目录事务
 
-从 [中央版本文件](Directory.Packages.props) 核对三个精确版本。在干净工作区按 [还原脚本](build/pack-framework.ps1) 的参数指定候选包目录。脚本只还原和校验哈希。复用同版本包前须确认其内容一致。不要改写版本或覆盖用户缓存。
+[中央版本文件](Directory.Packages.props) 声明包的最低版本。[公共库](core/src/Zongsoft.Reporting.csproj) 引用 Core，[存储模块](storages/src/Zongsoft.Reporting.Storages.csproj) 引用 Data，[存储测试](storages/test/Zongsoft.Reporting.Storages.Tests.csproj) 引用 SQLite 驱动。升级时检查存储测试项目实际解析的直接和传递依赖。
 
 ```powershell
-./build/pack-framework.ps1
-dotnet test storages/test -c Release --no-restore --filter FullyQualifiedName~ReportRepositoryTests
-dotnet test Zongsoft.Reporting.slnx -c Release --no-restore
+dotnet package list --project storages/test/Zongsoft.Reporting.Storages.Tests.csproj --include-transitive
+dotnet test storages/test -c Release --filter FullyQualifiedName~ReportRepositoryTests
+dotnet test Zongsoft.Reporting.slnx -c Release
 ```
 
 按 [计划维护说明](docs/planning/README.md) 更新验收依据。目录测试与正式目录的备份还原、锁竞争和单机部署限制分别验收。

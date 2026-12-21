@@ -16,10 +16,10 @@ node --test docs/planning/plan.test.mjs
 
 向用户报告进度时使用 [开发计划 HTML](docs/报表服务器-开发计划.html)。所有进度和验收依据都应能在 HTML 内直接核实。Markdown、PSV、CSV 及实验资料归内部维护，无需用户另行查看或手工修改。
 
-## 目录事务与候选包
+## 目录事务与依赖
 
 - 维护目录写入前阅读 [Reporting 维护技能](SKILL.md)。写入入口拒绝环境事务，只在根和唯一参与者均确认提交后交付结果。取消、业务异常与回滚故障要分别验证，避免重复包装同一异常。
-- `Directory.Packages.props` 精确约束 Core、Data 和 SQLite。验证候选包时用 `build/pack-framework.ps1` 还原并核对哈希，随后使用 `--no-restore`。不要用本地程序集、改写版本或全局缓存覆盖来绕过不匹配。
+- 在 `Directory.Packages.props` 维护 `Zongsoft.Core`、`Zongsoft.Data` 和 `Zongsoft.Data.SQLite` 的最低版本。升级时核对实际还原的版本，使用 .NET 11 在解决方案根目录运行 `dotnet test Zongsoft.Reporting.slnx -c Release`。
 
 ## 主动同步技能与双语文档
 

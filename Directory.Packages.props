@@ -1,13 +1,12 @@
 <Project>
 	<PropertyGroup>
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-		<RestorePackagesPath Condition="Exists('$(MSBuildThisFileDirectory)obj/framework-packages')">$(MSBuildThisFileDirectory)obj/framework-packages</RestorePackagesPath>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageVersion Include="Zongsoft.Core" Version="[8.8.0]" />
-		<PackageVersion Include="Zongsoft.Data" Version="[8.3.0]" />
-		<PackageVersion Include="Zongsoft.Data.SQLite" Version="[4.2.0]" />
+		<PackageVersion Include="Zongsoft.Core" Version="8.8.0" />
+		<PackageVersion Include="Zongsoft.Data" Version="8.3.0" />
+		<PackageVersion Include="Zongsoft.Data.SQLite" Version="4.2.0" />
 		<PackageVersion Include="Zongsoft.Plugins" Version="8.2.0" />
 		<PackageVersion Include="Zongsoft.CodeAnalysis" Version="1.3.0" />
 	</ItemGroup>

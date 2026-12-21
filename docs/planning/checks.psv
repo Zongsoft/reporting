@@ -1,5 +1,6 @@
 日期|验证范围|结果|复核命令
-2026-12-21|F03 · 目录事务与候选包|隔离工作区内 Core 8.8.0、Data 8.3.0 和 SQLite 4.2.0 的 SHA-256 与候选包一致。.NET 11 Release 全部 631 项测试通过，覆盖环境事务拒绝、提交前后取消、写入与回滚双重故障只报告一次。|pwsh -File ./build/pack-framework.ps1 && dotnet test Zongsoft.Reporting.slnx -c Release --no-restore -m:2
+2026-12-21|F03 · 正式包还原与目录事务|在空缓存中仅从 nuget.org 还原 17 个项目，确认 Core 8.8.0、Data 8.3.0 和 SQLite 4.2.0 均按最低版本解析。.NET 11 Release 下 9 个测试项目共 631 项全部通过，无跳过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-21|F03 · 发布前目录事务验证|隔离工作区内 Core 8.8.0、Data 8.3.0 和 SQLite 4.2.0 的 SHA-256 与当时的本地构建产物一致。.NET 11 Release 全部 631 项测试通过，覆盖环境事务拒绝、提交前后取消、写入与回滚双重故障只报告一次。原始验证步骤见提交 6c32fb2。|dotnet test Zongsoft.Reporting.slnx -c Release --no-restore -m:2
 2026-12-18|F02 · 单稿目录与事务|真实 SQLite 文件的 17 项测试连续 3 轮通过。双格式草稿竞争只有一次保存成功，审计抛错与零行写入均回滚。新连接核实六张表，原发布稿仍可打开。覆盖同号重放、异参拒绝、作用域、损坏检测及提交前后取消。|dotnet test storages/test -c Release --no-build --filter FullyQualifiedName~ReportRepositoryTests
 2026-12-18|F02 · 领域契约与身份|公共库 495 项通过，其中目录和领域仓储契约 29 项。验证主体标识无损编码、工作区和版本隔离、策略引用、订阅开关与输出租约复核。|dotnet test core/test -c Release --no-build
 2026-12-18|F02 · 存储包|Release 打包成功。核对部署清单、两份目录映射与四份分方言 SQL 的包内路径，逐项对照源文件 SHA256 一致。|dotnet pack storages/src -c Release --no-build --no-restore --output ./obj/f02-pack
