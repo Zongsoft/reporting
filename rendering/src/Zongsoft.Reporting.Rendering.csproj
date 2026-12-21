@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>Physical layout and pagination for report output.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../core/src/Zongsoft.Reporting.csproj" />
+	</ItemGroup>
+</Project>

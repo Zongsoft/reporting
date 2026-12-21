@@ -1,0 +1,49 @@
+{
+  "version": "0.2",
+  "name": "targets",
+  "title": "门店每日目标",
+  "culture": "zh-CN",
+  "parameters": [
+    { "name": "businessDay", "label": "统计日", "type": "date", "required": true, "nullable": false }
+  ],
+  "datasets": [
+    {
+      "name": "targets",
+      "binding": {
+        "shared": {
+          "ref": "sales/daily-targets",
+          "revision": 2,
+          "arguments": [
+            { "name": "day", "parameterName": "businessDay" }
+          ]
+        }
+      },
+      "fields": [
+        { "name": "storeId", "label": "门店编号", "type": "int64", "nullable": false, "role": "dimension" },
+        { "name": "target", "label": "销售目标", "type": "decimal", "nullable": false, "precision": 18, "scale": 2, "role": "measure" }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "main",
+      "page": {
+        "width": 210000, "height": 297000, "marginTop": 12000, "marginRight": 12000,
+        "marginBottom": 15000, "marginLeft": 12000
+      },
+      "body": {
+        "height": 160000,
+        "items": [
+          { "table": {
+            "name": "rows", "box": { "x": 0, "y": 0, "width": 180000, "height": 150000 },
+            "resultName": "targets", "repeatHeader": false,
+            "columns": [
+              { "field": "storeId", "label": "门店编号", "width": 80000 },
+              { "field": "target", "label": "销售目标", "width": 100000 }
+            ]
+          } }
+        ]
+      }
+    }
+  ]
+}

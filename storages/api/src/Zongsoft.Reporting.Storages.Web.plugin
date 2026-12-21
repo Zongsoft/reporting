@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<plugin name="Zongsoft.Reporting.Storages.Web">
+	<manifest>
+		<assemblies>
+			<assembly name="Zongsoft.Reporting.Storages.Web" />
+		</assemblies>
+		<dependencies>
+			<dependency name="Zongsoft.Reporting.Storages" />
+		</dependencies>
+	</manifest>
+</plugin>

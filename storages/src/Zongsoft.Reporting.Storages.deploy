@@ -1,0 +1,6 @@
+artifacts/Zongsoft.Reporting.Storages.plugin
+artifacts/Zongsoft.Reporting.Storages.mapping
+artifacts/Reporting.Catalog.Reading.mapping
+artifacts/Reporting.Catalog.Writing.mapping
+lib/${Framework}/Zongsoft.Reporting.Storages.dll
+lib/${Framework}/*/Zongsoft.Reporting.Storages.resources.*

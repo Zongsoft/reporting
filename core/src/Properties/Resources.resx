@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="Archive.Invalid.Message" xml:space="preserve"><value>A valid archive key is required.</value></data>
+	<data name="Archive.NotReadable.Message" xml:space="preserve"><value>The archive stream must be readable.</value></data>
+	<data name="Batch.InvalidValue.Message" xml:space="preserve"><value>The value does not match the type, nullability or decimal precision and scale of field '{0}'.</value></data>
+	<data name="Batch.InvalidWidth.Message" xml:space="preserve"><value>Row width does not match the result schema.</value></data>
+	<data name="Batch.RowsRequired.Message" xml:space="preserve"><value>An initialized row collection is required.</value></data>
+	<data name="Dataset.RowLimit.Message" xml:space="preserve"><value>Row limit exceeded for '{0}'.</value></data>
+	<data name="Dataset.SchemaMismatch.Message" xml:space="preserve"><value>Unexpected result schema for '{0}'.</value></data>
+	<data name="Definition.DiagnosticsRequired.Message" xml:space="preserve"><value>An initialized collection of report diagnostics is required.</value></data>
+	<data name="Definition.Duplicate.Message" xml:space="preserve"><value>This name has already been declared.</value></data>
+	<data name="Definition.Field.Message" xml:space="preserve"><value>The field is missing or incompatible with this operation.</value></data>
+	<data name="Definition.Format.Character.Message" xml:space="preserve"><value>The text contains a character not supported by the report format.</value></data>
+	<data name="Definition.Format.Choice.Message" xml:space="preserve"><value>Select exactly one branch.</value></data>
+	<data name="Definition.Format.CollectionLimit.Message" xml:space="preserve"><value>The collection exceeds the limit of {0} items.</value></data>
+	<data name="Definition.Format.DepthLimit.Message" xml:space="preserve"><value>The document exceeds the nesting depth limit of {0}.</value></data>
+	<data name="Definition.Format.Duplicate.Message" xml:space="preserve"><value>The member '{0}' occurs more than once.</value></data>
+	<data name="Definition.Format.DuplicateUnknown.Message" xml:space="preserve"><value>A member occurs more than once.</value></data>
+	<data name="Definition.Format.EmptyCollection.Message" xml:space="preserve"><value>The collection '{0}' must contain at least one item.</value></data>
+	<data name="Definition.Format.Encoding.Message" xml:space="preserve"><value>The document must use UTF-8 encoding.</value></data>
+	<data name="Definition.Format.Incomplete.Message" xml:space="preserve"><value>Some issues were omitted because the diagnostic limit was reached.</value></data>
+	<data name="Definition.Format.Lexical.Message" xml:space="preserve"><value>Invalid spelling of a scalar value.</value></data>
+	<data name="Definition.Format.Limit.Message" xml:space="preserve"><value>The document exceeds the limit of {0} bytes.</value></data>
+	<data name="Definition.Format.Mismatch.Message" xml:space="preserve"><value>The document does not match the specified report format.</value></data>
+	<data name="Definition.Format.Namespace.Message" xml:space="preserve"><value>Report elements and attributes must not use an XML namespace.</value></data>
+	<data name="Definition.Format.NodeLimit.Message" xml:space="preserve"><value>The document exceeds the limit of {0} logical nodes.</value></data>
+	<data name="Definition.Format.Order.Message" xml:space="preserve"><value>The element '{0}' is out of order.</value></data>
+	<data name="Definition.Format.Precision.Message" xml:space="preserve"><value>The value cannot be represented at the supported precision.</value></data>
+	<data name="Definition.Format.Range.Message" xml:space="preserve"><value>The value is outside the allowed range.</value></data>
+	<data name="Definition.Format.Required.Message" xml:space="preserve"><value>The member '{0}' is required.</value></data>
+	<data name="Definition.Format.Root.Message" xml:space="preserve"><value>Invalid report document root.</value></data>
+	<data name="Definition.Format.Syntax.Message" xml:space="preserve"><value>Invalid report document syntax.</value></data>
+	<data name="Definition.Format.TextLimit.Message" xml:space="preserve"><value>The text exceeds the limit of {0} UTF-16 code units.</value></data>
+	<data name="Definition.Format.Type.Message" xml:space="preserve"><value>The value has an unexpected type or structure.</value></data>
+	<data name="Definition.Format.Unknown.Message" xml:space="preserve"><value>Unknown report member or branch.</value></data>
+	<data name="Definition.Format.VersionConflict.Message" xml:space="preserve"><value>Conflicting report version markers were found.</value></data>
+	<data name="Definition.Format.VersionInvalid.Message" xml:space="preserve"><value>The report version must use the major.minor format.</value></data>
+	<data name="Definition.Format.VersionMissing.Message" xml:space="preserve"><value>The report version is missing.</value></data>
+	<data name="Definition.Format.VersionUnsupported.Message" xml:space="preserve"><value>Report version {0} is unsupported. This reader or writer supports version {1}.</value></data>
+	<data name="Definition.InputOrder.Message" xml:space="preserve"><value>A calculation may only use datasets or earlier calculations.</value></data>
+	<data name="Definition.Invalid.Message" xml:space="preserve"><value>The report definition contains structural errors.</value></data>
+	<data name="Definition.InvalidColor.Message" xml:space="preserve"><value>A color must use the #RRGGBB format.</value></data>
+	<data name="Definition.InvalidCulture.Message" xml:space="preserve"><value>Invalid report culture.</value></data>
+	<data name="Definition.InvalidLabel.Message" xml:space="preserve"><value>A nonblank label of up to 256 characters is required.</value></data>
+	<data name="Definition.InvalidMedia.Message" xml:space="preserve"><value>Expected a PNG or JPEG image.</value></data>
+	<data name="Definition.InvalidName.Message" xml:space="preserve"><value>Expected an identifier of up to 64 characters starting with a letter or underscore.</value></data>
+	<data name="Definition.InvalidReference.Message" xml:space="preserve"><value>Invalid logical reference.</value></data>
+	<data name="Definition.InvalidVersion.Message" xml:space="preserve"><value>Unsupported report definition version.</value></data>
+	<data name="Definition.Layout.Message" xml:space="preserve"><value>The declared dimensions exceed the available space.</value></data>
+	<data name="Definition.PageMargin.Message" xml:space="preserve"><value>The sum of the opposing margins must be less than the corresponding page dimension.</value></data>
+	<data name="Definition.Required.Message" xml:space="preserve"><value>A required declaration is missing.</value></data>
+	<data name="Definition.SectionAmbiguous.Message" xml:space="preserve"><value>The section name matches more than one section in the current report.</value></data>
+	<data name="Definition.SectionMissing.Message" xml:space="preserve"><value>The requested section was not found in the current report.</value></data>
+	<data name="Definition.Unresolved.Message" xml:space="preserve"><value>The referenced declaration could not be found.</value></data>
+	<data name="Output.FormatUnavailable.Message" xml:space="preserve"><value>Output format '{0}' is unavailable.</value></data>
+	<data name="Output.InvalidIdentifiers.Message" xml:space="preserve"><value>Workspace, run, output and snapshot identifiers are required.</value></data>
+	<data name="Output.InvalidLease.Message" xml:space="preserve"><value>The output lease has expired, was revoked or does not match this request.</value></data>
+	<data name="Output.LayoutRequired.Message" xml:space="preserve"><value>Page output requires a layout provider.</value></data>
+	<data name="Input.NotReadable.Message" xml:space="preserve"><value>The input stream must be readable.</value></data>
+	<data name="Output.NotWritable.Message" xml:space="preserve"><value>The output stream must be writable.</value></data>
+	<data name="Output.Unsupported.Message" xml:space="preserve"><value>Unsupported output adapter.</value></data>
+	<data name="Parameter.InvalidBinding.Message" xml:space="preserve"><value>Duplicate or invalid parameter declaration '{0}'.</value></data>
+	<data name="Parameter.InvalidDefault.Message" xml:space="preserve"><value>The default conflicts with the parameter type, required flag or nullability.</value></data>
+	<data name="Parameter.InvalidValue.Message" xml:space="preserve"><value>The value does not match the declared type or nullability of parameter '{0}'.</value></data>
+	<data name="Parameter.Required.Message" xml:space="preserve"><value>Required report parameter '{0}' was not supplied.</value></data>
+	<data name="Parameter.Unknown.Message" xml:space="preserve"><value>An undeclared parameter was supplied.</value></data>
+	<data name="Query.ArgumentRequired.Message" xml:space="preserve"><value>A mandatory query input has no mapping.</value></data>
+	<data name="Query.DuplicateArgument.Message" xml:space="preserve"><value>Duplicate argument '{0}'.</value></data>
+	<data name="Query.IncompatibleArgument.Message" xml:space="preserve"><value>The report parameter type, nullability or default value is incompatible with the query input.</value></data>
+	<data name="Query.InvalidTarget.Message" xml:space="preserve"><value>Invalid query argument name, type or nullability.</value></data>
+	<data name="Query.MissingParameter.Message" xml:space="preserve"><value>Missing parameter '{0}'.</value></data>
+	<data name="Query.NotApplicable.Message" xml:space="preserve"><value>A supplied dataset has no query inputs.</value></data>
+	<data name="Query.OptionalMapping.Message" xml:space="preserve"><value>A mapped report parameter must be required or have a default.</value></data>
+	<data name="Query.SchemaMismatch.Message" xml:space="preserve"><value>The ordered result fields are incompatible with the dataset declaration.</value></data>
+	<data name="Query.TableArguments.Message" xml:space="preserve"><value>A table or view does not accept query arguments.</value></data>
+	<data name="Schema.DecimalOnly.Message" xml:space="preserve"><value>Only decimal fields support precision and scale.</value></data>
+	<data name="Schema.DuplicateField.Message" xml:space="preserve"><value>Duplicate field '{0}'.</value></data>
+	<data name="Schema.FieldsRequired.Message" xml:space="preserve"><value>At least one field is required.</value></data>
+	<data name="Schema.InvalidField.Message" xml:space="preserve"><value>Unknown field type or role for '{0}'.</value></data>
+	<data name="Schema.InvalidPrecision.Message" xml:space="preserve"><value>Invalid decimal precision or scale for '{0}'.</value></data>
+	<data name="Schema.PrecisionConflict.Message" xml:space="preserve"><value>A decimal field requires precision and scale. Scale cannot exceed precision.</value></data>
+	<data name="Snapshot.InvalidIdentifiers.Message" xml:space="preserve"><value>Workspace, run and snapshot identifiers are required.</value></data>
+	<data name="Snapshot.ResultsRequired.Message" xml:space="preserve"><value>The snapshot requires an initialized collection of results.</value></data>
+	<data name="Snapshot.DuplicateResult.Message" xml:space="preserve"><value>Duplicate snapshot result name '{0}'.</value></data>
+	<data name="Snapshot.InvalidManifest.Message" xml:space="preserve"><value>The snapshot manifest is invalid or inconsistent with the run.</value></data>
+	<data name="Snapshot.InvalidPart.Message" xml:space="preserve"><value>Invalid snapshot part {0}.</value></data>
+	<data name="Snapshot.InvalidContent.Message" xml:space="preserve"><value>Invalid snapshot data at byte offset {0}.</value></data>
+	<data name="Snapshot.InvalidCell.Message" xml:space="preserve"><value>Invalid snapshot value at row {0}, column {1}.</value></data>
+	<data name="Snapshot.LimitExceeded.Message" xml:space="preserve"><value>The snapshot exceeds the allowed size or count.</value></data>
+	<data name="Snapshot.BatchLimit.Message" xml:space="preserve"><value>Row {0} exceeds the decoding budget for a single batch.</value></data>
+	<data name="Snapshot.Compression.Message" xml:space="preserve"><value>The snapshot requires Brotli block compression.</value></data>
+	<data name="Snapshot.WriterUnavailable.Message" xml:space="preserve"><value>The snapshot writer is busy, closed or has failed.</value></data>
+	<data name="Snapshot.ReaderBusy.Message" xml:space="preserve"><value>The snapshot reader is already advancing.</value></data>
+	<data name="Snapshot.InsufficientMemory.Message" xml:space="preserve"><value>Insufficient working memory for the snapshot.</value></data>
+	<data name="Snapshot.PartLength.Message" xml:space="preserve"><value>Snapshot part {0} does not match its declared length.</value></data>
+	<data name="Snapshot.PartDigest.Message" xml:space="preserve"><value>Checksum verification failed for snapshot part {0}.</value></data>
+	<data name="Snapshot.PartCompression.Message" xml:space="preserve"><value>The compressed data in snapshot part {0} is invalid.</value></data>
+	<data name="Snapshot.RevisionMismatch.Message" xml:space="preserve"><value>The snapshot does not match the requested workspace, run or report revision.</value></data>
+	<data name="Subscription.Description" xml:space="preserve"><value>Run an authorized report subscription in its workspace.</value></data>
+	<data name="Subscription.InvalidKey.Message" xml:space="preserve"><value>Both workspace and subscription identifiers are required.</value></data>
+	<data name="Subscription.Title" xml:space="preserve"><value>Report subscription</value></data>
+	<data name="Workspace.Required.Message" xml:space="preserve"><value>A workspace is required.</value></data>
+	<data name="Dataset.Incomplete.Message" xml:space="preserve"><value>The dataset did not reach a verified end or its batch and row counts do not match.</value></data>
+	<data name="Dataset.ReaderUnavailable.Message" xml:space="preserve"><value>This dataset reader has already been claimed, is advancing or is closed.</value></data>
+	<data name="Dataset.WriterUnavailable.Message" xml:space="preserve"><value>The dataset writer is busy, closed or has failed.</value></data>
+	<data name="Dataset.BatchLimit.Message" xml:space="preserve"><value>Batch limit exceeded for '{0}'.</value></data>
+	<data name="Execution.Binding.Message" xml:space="preserve"><value>Missing or incompatible input for '{0}'.</value></data>
+	<data name="Execution.Unavailable.Message" xml:space="preserve"><value>The result is not available for this operation.</value></data>
+	<data name="Execution.Unconsumed.Message" xml:space="preserve"><value>A calculation did not fully consume its declared inputs.</value></data>
+	<data name="Execution.Memory.Message" xml:space="preserve"><value>Insufficient working or retained memory for the reporting operation.</value></data>
+	<data name="Compilation.Missing.Message" xml:space="preserve"><value>The required dependency is unavailable.</value></data>
+	<data name="Compilation.Revision.Message" xml:space="preserve"><value>The required revision is unavailable.</value></data>
+	<data name="Compilation.Contract.Message" xml:space="preserve"><value>The declaration does not match the fixed contract.</value></data>
+	<data name="Compilation.Duplicate.Message" xml:space="preserve"><value>Duplicate dependency at {0}.</value></data>
+	<data name="Compilation.Digest.Message" xml:space="preserve"><value>A complete SHA256 checksum is required.</value></data>
+	<data name="SharedDataset.Invalid.Message" xml:space="preserve"><value>The shared dataset definition is invalid.</value></data>
+	<data name="SharedDataset.UnusedParameter.Message" xml:space="preserve"><value>The public parameter has no mapping.</value></data>
+	<data name="Dataset.SingleTarget.Message" xml:space="preserve"><value>The delegate must have exactly one target.</value></data>
+	<data name="Dataset.RowInvalid.Message" xml:space="preserve"><value>Row {0} does not match the declared schema.</value></data>
+	<data name="Dataset.RowTooLarge.Message" xml:space="preserve"><value>Row {0} does not fit into an empty batch.</value></data>
+	<data name="Dataset.RowsExceeded.Message" xml:space="preserve"><value>The row limit was exceeded.</value></data>
+	<data name="Dataset.BatchesExceeded.Message" xml:space="preserve"><value>The batch limit was exceeded.</value></data>
+	<data name="Query.AccessDenied.Message" xml:space="preserve"><value>Access to this query was denied.</value></data>
+	<data name="Query.Mismatch.Message" xml:space="preserve"><value>The query approval or driver does not match the plan.</value></data>
+	<data name="Query.WrongEntry.Message" xml:space="preserve"><value>The arguments belong to another query entry.</value></data>
+	<data name="Dataset.BatchTooSmall.Message" xml:space="preserve"><value>The batch limit cannot accommodate an empty batch with its schema.</value></data>
+	<data name="Calculation.Groups.Message" xml:space="preserve"><value>The group limit was exceeded.</value></data>
+	<data name="Calculation.Overflow.Message" xml:space="preserve"><value>The aggregate is outside the declared precision.</value></data>
+	<data name="Expression.Syntax.Message" xml:space="preserve"><value>The formula syntax is invalid or exceeds its limits.</value></data>
+	<data name="Expression.Invalid.Message" xml:space="preserve"><value>Invalid formula at character {0}.</value></data>
+	<data name="Expression.Scope.Message" xml:space="preserve"><value>The name is outside the scope of this formula at character {0}.</value></data>
+	<data name="Expression.Type.Message" xml:space="preserve"><value>Incompatible formula type at character {0}.</value></data>
+	<data name="Expression.Context.Message" xml:space="preserve"><value>Required formula context is missing or invalid.</value></data>
+	<data name="Expression.Limit.Message" xml:space="preserve"><value>The expression exceeded its evaluation limit.</value></data>
+	<data name="Output.Incomplete.Message" xml:space="preserve"><value>The output did not completely consume the requested snapshot results or pages.</value></data>
+	<data name="Manifest.Invalid.Message" xml:space="preserve"><value>The publication manifest contains invalid identifiers, dependencies or references.</value></data>
+	<data name="Manifest.Digest.Message" xml:space="preserve"><value>The publication manifest dependency digest does not match.</value></data>
+	<data name="Manifest.Limit.Message" xml:space="preserve"><value>The publication manifest exceeds the permitted size.</value></data>
+	<data name="Catalog.InvalidContent.Message" xml:space="preserve"><value>The report content, format or digest is invalid.</value></data>
+	<data name="Catalog.InvalidIdentity.Message" xml:space="preserve"><value>The workspace or report identifier is invalid.</value></data>
+	<data name="Catalog.Conflict.Message" xml:space="preserve"><value>The report operation could not complete ({0}).</value></data>
+	<data name="Catalog.InvalidReceipt.Message" xml:space="preserve"><value>The publication receipt does not match its original request.</value></data>
+	<data name="Catalog.InvalidActor.Message" xml:space="preserve"><value>The catalog actor identifier is invalid.</value></data>
+</root>

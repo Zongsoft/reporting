@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting.Catalog">
+		<command name="GetManifest" type="text" mutability="none">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT 0 AS "Part", "PublicationVersion", "EngineVersion", "Format", "DefinitionDigest", "DependencyDigest",
+					NULL AS "Kind", NULL AS "DependencyId", NULL AS "DependencyRevision", NULL AS "Digest",
+					NULL AS "Ordinal", NULL AS "Path", NULL AS "PathDigest"
+				FROM "Reporting_ReportPublication"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 1, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", "Digest", NULL, NULL, NULL
+				FROM "Reporting_ReportDependency"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 2, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", NULL, "Ordinal", "Path", "PathDigest"
+				FROM "Reporting_ReportDependencyUse"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+			<script driver="MySql"><![CDATA[
+				SELECT 0 AS `Part`, `PublicationVersion`, `EngineVersion`, `Format`, `DefinitionDigest`, `DependencyDigest`,
+					NULL AS `Kind`, NULL AS `DependencyId`, NULL AS `DependencyRevision`, NULL AS `Digest`,
+					NULL AS `Ordinal`, NULL AS `Path`, NULL AS `PathDigest`
+				FROM `Reporting_ReportPublication`
+				WHERE `WorkspaceId` = @WorkspaceId AND `ReportId` = @ReportId
+				UNION ALL
+				SELECT 1, NULL, NULL, NULL, NULL, NULL,
+					`Kind`, `DependencyId`, `DependencyRevision`, `Digest`, NULL, NULL, NULL
+				FROM `Reporting_ReportDependency`
+				WHERE `WorkspaceId` = @WorkspaceId AND `ReportId` = @ReportId
+				UNION ALL
+				SELECT 2, NULL, NULL, NULL, NULL, NULL,
+					`Kind`, `DependencyId`, `DependencyRevision`, NULL, `Ordinal`, `Path`, `PathDigest`
+				FROM `Reporting_ReportDependencyUse`
+				WHERE `WorkspaceId` = @WorkspaceId AND `ReportId` = @ReportId;
+			]]></script>
+			<script driver="PostgreSql"><![CDATA[
+				SELECT 0 AS "Part", "PublicationVersion", "EngineVersion", "Format", "DefinitionDigest", "DependencyDigest",
+					NULL AS "Kind", NULL AS "DependencyId", NULL AS "DependencyRevision", NULL AS "Digest",
+					CAST(NULL AS integer) AS "Ordinal", CAST(NULL AS bytea) AS "Path", CAST(NULL AS bytea) AS "PathDigest"
+				FROM "Reporting_ReportPublication"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 1, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", "Digest", NULL, NULL, NULL
+				FROM "Reporting_ReportDependency"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 2, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", NULL, "Ordinal", "Path", "PathDigest"
+				FROM "Reporting_ReportDependencyUse"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+		</command>
+	</container>
+</schema>

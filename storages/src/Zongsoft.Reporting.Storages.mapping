@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting">
+		<entity name="DataSource" table="Reporting_DataSource">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="SourceId" />
+			</key>
+
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="SourceId" type="varchar" length="128" nullable="false" />
+			<property name="Driver" type="varchar" length="64" nullable="false" />
+		</entity>
+	</container>
+</schema>

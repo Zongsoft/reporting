@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="../src/Zongsoft.Reporting.Data.Http.csproj" />
+		<Using Include="Xunit" />
+		<EmbeddedResource Include="../../../../docs/evaluation/http/*.httpx" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="../../../../docs/evaluation/http/targets*.rptj" LogicalName="%(Filename)%(Extension)" />
+	</ItemGroup>
+</Project>

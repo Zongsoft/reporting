@@ -1,0 +1,39 @@
+{
+  "version": "0.2",
+  "name": "snapshotView",
+  "title": "离线快照",
+  "culture": "zh-CN",
+  "datasets": [{
+    "name": "suppliedRows",
+    "binding": { "supplied": { "slot": "inputRows" } },
+    "fields": [
+      { "name": "unit", "label": "区域", "type": "string", "nullable": false, "role": "dimension" },
+      { "name": "amount", "label": "实际金额", "type": "decimal", "nullable": false,
+        "role": "measure", "precision": 18, "scale": 2 }
+    ]
+  }],
+  "sections": [{
+    "name": "page",
+    "page": {
+      "width": 210000, "height": 297000, "marginTop": 12000, "marginRight": 15000,
+      "marginBottom": 12000, "marginLeft": 15000
+    },
+    "body": {
+      "height": 160000,
+      "items": [
+        { "textBox": {
+          "name": "heading", "box": { "x": 0, "y": 0, "width": 180000, "height": 10000 },
+          "value": { "literal": "金额 <含税> & 汇总" }
+        } },
+        { "table": {
+          "name": "rows", "box": { "x": 0, "y": 12000, "width": 180000, "height": 120000 },
+          "resultName": "suppliedRows", "repeatHeader": false,
+          "columns": [
+            { "field": "unit", "label": "区域", "width": 80000 },
+            { "field": "amount", "label": "金额", "width": 100000, "total": "sum" }
+          ]
+        } }
+      ]
+    }
+  }]
+}

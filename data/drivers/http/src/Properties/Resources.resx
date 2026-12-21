@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="Http.Mapping.Message" xml:space="preserve"><value>The HTTP query mapping is invalid at line {0}, column {1}.</value></data>
+	<data name="Http.Binding.Message" xml:space="preserve"><value>The HTTP query is incompatible with the approved source or inputs.</value></data>
+	<data name="Http.Response.Message" xml:space="preserve"><value>The HTTP response violates the approved status, content or version contract.</value></data>
+	<data name="Http.Page.Message" xml:space="preserve"><value>The HTTP page is incomplete or its position, row count or key is inconsistent.</value></data>
+	<data name="Http.Limit.Message" xml:space="preserve"><value>An HTTP query limit was exceeded.</value></data>
+	<data name="Http.Record.Message" xml:space="preserve"><value>The JSON document does not match the approved record mapping.</value></data>
+	<data name="Http.Site.Message" xml:space="preserve"><value>The returned record is outside the approved site.</value></data>
+</root>

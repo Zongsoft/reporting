@@ -1,0 +1,10 @@
+目录|职责|归属边界|代表类型
+-|模块入口|模块标识、公共入口与事件声明。宿主通过角色清单选择服务，引用公共库不会自动启动后台任务。|Module
+Definitions|报表定义|报表、节、组件、参数与数据绑定的声明模型，双格式读写与语义检查。双格式样例与定义测试一同维护。|ReportDefinition、DatasetDefinition
+Expressions|表达式|参数、内置字段、函数、类型与求值作用域。数据值和页值按各自阶段求值。|ReportExpression、ReportExpression.Context
+Catalogs|工作区与发布|维护目录、资源、一份草稿和一份当前发布稿。仓储原子替换正文与清单并核实回执。|ReportPublisher、IReportRepository
+Security|身份与授权|接入身份和用户提供者，处理成员资格和动作授权。执行时限定取数范围，历史快照按报表查看权限领取。|AuthorizationService
+Data|数据与计算|数据源和数据集服务、单源执行、授权约束、批次校验和已过滤结果的计算。实际查询交给来源驱动。|ResultSchema、RecordBatch、DatasetExecutor
+Runtime|运行与快照|协调手动和订阅运行，处理上下文、状态、租约、取消、重试、快照与诊断。快照正文独立存储。|ReportRunner、ReportCompiler、ReportPlan、ReportExecutor、SnapshotManifest
+Subscriptions|订阅与投递|维护订阅人、报表、计划、参数、格式、投递规则和回执。Scheduling 连接调度器，Channels 定义投递通道。|SubscriptionService、SubscriptionTask、InboxChannel
+Rendering|渲染契约与分派|核对发布标记和获准输入，选择记录或页面路径，提供公共页面模型。分页器与格式插件按需装配。|RenderRequest、RenderInput、ReportRenderer、ReportPage

@@ -1,0 +1,18 @@
+<Project>
+	<PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/$(MSBuildProjectName).plugin')">
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+	<ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/$(MSBuildProjectName).plugin')">
+		<None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
+		<None Update="$(MSBuildProjectName).deploy" Link=".deploy" Pack="true" PackagePath="/.deploy" />
+		<None Update="*.plugin;*.option;*.mapping" Pack="true" PackagePath="artifacts/" />
+	</ItemGroup>
+	<ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/Properties/Resources.resx')">
+		<EmbeddedResource Update="Properties/Resources.resx">
+			<StronglyTypedLanguage>C#</StronglyTypedLanguage>
+			<StronglyTypedNamespace>$(RootNamespace).Properties</StronglyTypedNamespace>
+			<StronglyTypedClassName>Resources</StronglyTypedClassName>
+			<StronglyTypedFileName>$(IntermediateOutputPath)Resources.g.cs</StronglyTypedFileName>
+		</EmbeddedResource>
+	</ItemGroup>
+</Project>

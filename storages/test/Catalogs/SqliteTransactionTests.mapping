@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting.Tests.Transactions">
+		<command name="GetDriver" type="text">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="SourceId" type="varchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT "Driver" FROM "Reporting_DataSource"
+				WHERE "WorkspaceId" = @WorkspaceId AND "SourceId" = @SourceId;
+			]]></script>
+		</command>
+
+		<command name="ChangeDriver" type="text" mutability="update">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="SourceId" type="varchar" length="128" direction="input" />
+			<parameter name="Expected" type="varchar" length="64" direction="input" />
+			<parameter name="Driver" type="varchar" length="64" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				UPDATE "Reporting_DataSource" SET "Driver" = @Driver
+				WHERE "WorkspaceId" = @WorkspaceId AND "SourceId" = @SourceId AND "Driver" = @Expected;
+			]]></script>
+		</command>
+	</container>
+</schema>

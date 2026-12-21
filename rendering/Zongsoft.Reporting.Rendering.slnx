@@ -1,0 +1,12 @@
+<Solution>
+	<Project Path="src/Zongsoft.Reporting.Rendering.csproj" />
+	<Project Path="providers/html/src/Zongsoft.Reporting.Rendering.Html.csproj" />
+	<Project Path="providers/html/test/Zongsoft.Reporting.Rendering.Html.Tests.csproj" />
+	<Project Path="exporters/csv/src/Zongsoft.Reporting.Rendering.Csv.csproj" />
+	<Project Path="exporters/csv/test/Zongsoft.Reporting.Rendering.Csv.Tests.csproj" />
+	<Project Path="test/Zongsoft.Reporting.Rendering.Tests.csproj" />
+
+	<Project Path="api/src/Zongsoft.Reporting.Rendering.Web.csproj" />
+	<Project Path="api/test/Zongsoft.Reporting.Rendering.Web.Tests.csproj" />
+	<Project Path="integration/test/Zongsoft.Reporting.Rendering.Integration.Tests.csproj" />
+</Solution>

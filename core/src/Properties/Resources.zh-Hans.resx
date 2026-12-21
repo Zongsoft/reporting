@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="Archive.Invalid.Message" xml:space="preserve"><value>必须指定有效的归档标识。</value></data>
+	<data name="Archive.NotReadable.Message" xml:space="preserve"><value>归档流必须可读。</value></data>
+	<data name="Batch.InvalidValue.Message" xml:space="preserve"><value>字段“{0}”的值不符合类型、可空性或小数精度与小数位数声明。</value></data>
+	<data name="Batch.InvalidWidth.Message" xml:space="preserve"><value>行宽与结果结构不匹配。</value></data>
+	<data name="Batch.RowsRequired.Message" xml:space="preserve"><value>必须初始化行集合。</value></data>
+	<data name="Dataset.RowLimit.Message" xml:space="preserve"><value>数据集“{0}”超出行数限制。</value></data>
+	<data name="Dataset.SchemaMismatch.Message" xml:space="preserve"><value>数据集“{0}”的结果结构与声明不一致。</value></data>
+	<data name="Definition.DiagnosticsRequired.Message" xml:space="preserve"><value>诊断集合必须已初始化。</value></data>
+	<data name="Definition.Duplicate.Message" xml:space="preserve"><value>该名称已在同一作用域中声明。</value></data>
+	<data name="Definition.Field.Message" xml:space="preserve"><value>字段不存在或不支持此操作。</value></data>
+	<data name="Definition.Format.Character.Message" xml:space="preserve"><value>文字中含有报表格式不支持的字符。</value></data>
+	<data name="Definition.Format.Choice.Message" xml:space="preserve"><value>必须且只能指定一个分支。</value></data>
+	<data name="Definition.Format.CollectionLimit.Message" xml:space="preserve"><value>集合项数超过 {0} 的上限。</value></data>
+	<data name="Definition.Format.DepthLimit.Message" xml:space="preserve"><value>文档嵌套深度超过 {0} 层的上限。</value></data>
+	<data name="Definition.Format.Duplicate.Message" xml:space="preserve"><value>成员“{0}”重复出现。</value></data>
+	<data name="Definition.Format.DuplicateUnknown.Message" xml:space="preserve"><value>同一成员重复出现。</value></data>
+	<data name="Definition.Format.EmptyCollection.Message" xml:space="preserve"><value>集合“{0}”至少应包含一项。</value></data>
+	<data name="Definition.Format.Encoding.Message" xml:space="preserve"><value>文档必须采用有效的 UTF-8 编码。</value></data>
+	<data name="Definition.Format.Incomplete.Message" xml:space="preserve"><value>已达到诊断数量上限，部分问题未列出。</value></data>
+	<data name="Definition.Format.Lexical.Message" xml:space="preserve"><value>标量的书写格式无效。</value></data>
+	<data name="Definition.Format.Limit.Message" xml:space="preserve"><value>文档大小超过 {0} 字节的上限。</value></data>
+	<data name="Definition.Format.Mismatch.Message" xml:space="preserve"><value>文档与指定的报表格式不匹配。</value></data>
+	<data name="Definition.Format.Namespace.Message" xml:space="preserve"><value>报表元素和属性不能使用 XML 命名空间。</value></data>
+	<data name="Definition.Format.NodeLimit.Message" xml:space="preserve"><value>文档的逻辑节点数超过 {0} 的上限。</value></data>
+	<data name="Definition.Format.Order.Message" xml:space="preserve"><value>元素“{0}”的顺序不正确。</value></data>
+	<data name="Definition.Format.Precision.Message" xml:space="preserve"><value>无法在允许的精度内准确表示该值。</value></data>
+	<data name="Definition.Format.Range.Message" xml:space="preserve"><value>值超出允许范围。</value></data>
+	<data name="Definition.Format.Required.Message" xml:space="preserve"><value>缺少必需的成员“{0}”。</value></data>
+	<data name="Definition.Format.Root.Message" xml:space="preserve"><value>报表文档的根节点无效。</value></data>
+	<data name="Definition.Format.Syntax.Message" xml:space="preserve"><value>报表文档的语法无效。</value></data>
+	<data name="Definition.Format.TextLimit.Message" xml:space="preserve"><value>文字长度超过 {0} 个 UTF-16 代码单元的上限。</value></data>
+	<data name="Definition.Format.Type.Message" xml:space="preserve"><value>值的类型或结构不符合成员声明。</value></data>
+	<data name="Definition.Format.Unknown.Message" xml:space="preserve"><value>无法识别报表成员或分支。</value></data>
+	<data name="Definition.Format.VersionConflict.Message" xml:space="preserve"><value>报表版本标记互相冲突。</value></data>
+	<data name="Definition.Format.VersionInvalid.Message" xml:space="preserve"><value>报表版本必须采用“主版本.次版本”格式。</value></data>
+	<data name="Definition.Format.VersionMissing.Message" xml:space="preserve"><value>缺少报表版本标记。</value></data>
+	<data name="Definition.Format.VersionUnsupported.Message" xml:space="preserve"><value>不支持报表版本 {0}。当前支持的版本为 {1}。</value></data>
+	<data name="Definition.InputOrder.Message" xml:space="preserve"><value>计算只能引用数据集或先前声明的计算结果。</value></data>
+	<data name="Definition.Invalid.Message" xml:space="preserve"><value>报表定义存在结构错误。</value></data>
+	<data name="Definition.InvalidColor.Message" xml:space="preserve"><value>颜色必须采用 #RRGGBB 格式。</value></data>
+	<data name="Definition.InvalidCulture.Message" xml:space="preserve"><value>报表区域设置无效。</value></data>
+	<data name="Definition.InvalidLabel.Message" xml:space="preserve"><value>标题或标签不能为空，长度不能超过 256 个字符。</value></data>
+	<data name="Definition.InvalidMedia.Message" xml:space="preserve"><value>请使用 PNG 或 JPEG 图片。</value></data>
+	<data name="Definition.InvalidName.Message" xml:space="preserve"><value>名称须以英文字母或下划线开头，仅包含英文字母、数字、下划线、短横线，最长 64 个字符。</value></data>
+	<data name="Definition.InvalidReference.Message" xml:space="preserve"><value>无效的逻辑引用。</value></data>
+	<data name="Definition.InvalidVersion.Message" xml:space="preserve"><value>不支持该报表定义版本。</value></data>
+	<data name="Definition.Layout.Message" xml:space="preserve"><value>声明的尺寸超出可用空间。</value></data>
+	<data name="Definition.PageMargin.Message" xml:space="preserve"><value>左右边距之和必须小于页面宽度，上下边距之和必须小于页面高度。</value></data>
+	<data name="Definition.Required.Message" xml:space="preserve"><value>缺少必需的声明。</value></data>
+	<data name="Definition.SectionAmbiguous.Message" xml:space="preserve"><value>当前报表中有多个同名的节。</value></data>
+	<data name="Definition.SectionMissing.Message" xml:space="preserve"><value>当前报表中找不到指定的节。</value></data>
+	<data name="Definition.Unresolved.Message" xml:space="preserve"><value>找不到引用的声明。</value></data>
+	<data name="Output.FormatUnavailable.Message" xml:space="preserve"><value>不支持输出格式“{0}”。</value></data>
+	<data name="Output.InvalidIdentifiers.Message" xml:space="preserve"><value>必须指定工作区、运行、输出和快照标识。</value></data>
+	<data name="Output.InvalidLease.Message" xml:space="preserve"><value>输出租约已过期、被撤销或与当前请求不匹配。</value></data>
+	<data name="Output.LayoutRequired.Message" xml:space="preserve"><value>页面输出需要排版器。</value></data>
+	<data name="Input.NotReadable.Message" xml:space="preserve"><value>输入流不可读。</value></data>
+	<data name="Output.NotWritable.Message" xml:space="preserve"><value>输出流不可写。</value></data>
+	<data name="Output.Unsupported.Message" xml:space="preserve"><value>不支持此输出适配器。</value></data>
+	<data name="Parameter.InvalidBinding.Message" xml:space="preserve"><value>参数“{0}”的声明重复或无效。</value></data>
+	<data name="Parameter.InvalidDefault.Message" xml:space="preserve"><value>默认值与参数的类型、必填性或可空性冲突。</value></data>
+	<data name="Parameter.InvalidValue.Message" xml:space="preserve"><value>参数“{0}”的值不符合声明的类型或可空性。</value></data>
+	<data name="Parameter.Required.Message" xml:space="preserve"><value>未提交必填报表参数“{0}”。</value></data>
+	<data name="Parameter.Unknown.Message" xml:space="preserve"><value>提交了未声明的报表参数。</value></data>
+	<data name="Query.ArgumentRequired.Message" xml:space="preserve"><value>必需的查询入参没有映射。</value></data>
+	<data name="Query.DuplicateArgument.Message" xml:space="preserve"><value>查询参数“{0}”重复。</value></data>
+	<data name="Query.IncompatibleArgument.Message" xml:space="preserve"><value>报表参数的类型、可空性或默认值与目标入参不兼容。</value></data>
+	<data name="Query.InvalidTarget.Message" xml:space="preserve"><value>查询入参名称、类型或可空性不匹配。</value></data>
+	<data name="Query.MissingParameter.Message" xml:space="preserve"><value>缺少参数“{0}”。</value></data>
+	<data name="Query.NotApplicable.Message" xml:space="preserve"><value>宿主供数的数据集没有查询入参。</value></data>
+	<data name="Query.OptionalMapping.Message" xml:space="preserve"><value>直接映射的报表参数必须为必填或具有默认值。</value></data>
+	<data name="Query.SchemaMismatch.Message" xml:space="preserve"><value>查询返回的字段顺序或类型与数据集声明不匹配。</value></data>
+	<data name="Query.TableArguments.Message" xml:space="preserve"><value>表或视图不支持查询入参。</value></data>
+	<data name="Schema.DecimalOnly.Message" xml:space="preserve"><value>仅十进制字段可以指定精度和小数位数。</value></data>
+	<data name="Schema.DuplicateField.Message" xml:space="preserve"><value>字段“{0}”重复。</value></data>
+	<data name="Schema.FieldsRequired.Message" xml:space="preserve"><value>结果结构至少应包含一个字段。</value></data>
+	<data name="Schema.InvalidField.Message" xml:space="preserve"><value>字段“{0}”的类型或角色无效。</value></data>
+	<data name="Schema.InvalidPrecision.Message" xml:space="preserve"><value>字段“{0}”的小数精度或小数位数无效。</value></data>
+	<data name="Schema.PrecisionConflict.Message" xml:space="preserve"><value>十进制字段必须同时指定精度和小数位数，且小数位数不能超过精度。</value></data>
+	<data name="Snapshot.InvalidIdentifiers.Message" xml:space="preserve"><value>必须指定工作区、运行和快照标识。</value></data>
+	<data name="Snapshot.ResultsRequired.Message" xml:space="preserve"><value>必须初始化快照的结果集合。</value></data>
+	<data name="Snapshot.DuplicateResult.Message" xml:space="preserve"><value>快照结果名“{0}”重复。</value></data>
+	<data name="Snapshot.InvalidManifest.Message" xml:space="preserve"><value>快照清单无效或与运行记录不符。</value></data>
+	<data name="Snapshot.InvalidPart.Message" xml:space="preserve"><value>快照的第 {0} 号分片无效。</value></data>
+	<data name="Snapshot.InvalidContent.Message" xml:space="preserve"><value>快照数据在字节偏移 {0} 处无效。</value></data>
+	<data name="Snapshot.InvalidCell.Message" xml:space="preserve"><value>快照中第 {0} 行第 {1} 列的值无效。</value></data>
+	<data name="Snapshot.LimitExceeded.Message" xml:space="preserve"><value>快照超过允许的大小或数量限制。</value></data>
+	<data name="Snapshot.BatchLimit.Message" xml:space="preserve"><value>第 {0} 行超过单批解码预算。</value></data>
+	<data name="Snapshot.Compression.Message" xml:space="preserve"><value>快照仅支持 Brotli 整块压缩。</value></data>
+	<data name="Snapshot.WriterUnavailable.Message" xml:space="preserve"><value>快照写入器正忙、已关闭或写入失败。</value></data>
+	<data name="Snapshot.ReaderBusy.Message" xml:space="preserve"><value>快照读取器正在读取数据。</value></data>
+	<data name="Snapshot.InsufficientMemory.Message" xml:space="preserve"><value>快照工作内存不足。</value></data>
+	<data name="Snapshot.PartLength.Message" xml:space="preserve"><value>快照分片 {0} 的实际长度与声明不符。</value></data>
+	<data name="Snapshot.PartDigest.Message" xml:space="preserve"><value>快照分片 {0} 的摘要校验失败。</value></data>
+	<data name="Snapshot.PartCompression.Message" xml:space="preserve"><value>快照分片 {0} 的压缩数据无效。</value></data>
+	<data name="Snapshot.RevisionMismatch.Message" xml:space="preserve"><value>快照与请求的工作区、运行或报表修订不符。</value></data>
+	<data name="Subscription.Description" xml:space="preserve"><value>按工作区和订阅标识执行已授权的报表订阅。</value></data>
+	<data name="Subscription.InvalidKey.Message" xml:space="preserve"><value>必须指定工作区和订阅标识。</value></data>
+	<data name="Subscription.Title" xml:space="preserve"><value>报表订阅</value></data>
+	<data name="Workspace.Required.Message" xml:space="preserve"><value>必须指定工作区。</value></data>
+	<data name="Dataset.Incomplete.Message" xml:space="preserve"><value>数据集未确认完整终点，或批数、行数与实际接收量不符。</value></data>
+	<data name="Dataset.ReaderUnavailable.Message" xml:space="preserve"><value>数据集读取器已被领取、正在推进或已关闭。</value></data>
+	<data name="Dataset.WriterUnavailable.Message" xml:space="preserve"><value>数据集写入器正在操作、已关闭或发生了故障。</value></data>
+	<data name="Dataset.BatchLimit.Message" xml:space="preserve"><value>数据集“{0}”超出批次上限。</value></data>
+	<data name="Execution.Binding.Message" xml:space="preserve"><value>缺少“{0}”所需的输入或输入结构不匹配。</value></data>
+	<data name="Execution.Unavailable.Message" xml:space="preserve"><value>当前操作无法访问该结果。</value></data>
+	<data name="Execution.Unconsumed.Message" xml:space="preserve"><value>计算未完整读取声明的输入。</value></data>
+	<data name="Execution.Memory.Message" xml:space="preserve"><value>报表执行的工作内存或结果保留内存不足。</value></data>
+	<data name="Compilation.Missing.Message" xml:space="preserve"><value>缺少所需的依赖。</value></data>
+	<data name="Compilation.Revision.Message" xml:space="preserve"><value>找不到指定的固定修订。</value></data>
+	<data name="Compilation.Contract.Message" xml:space="preserve"><value>声明与固定契约不相符。</value></data>
+	<data name="Compilation.Duplicate.Message" xml:space="preserve"><value>依赖项重复，位置为 {0}。</value></data>
+	<data name="Compilation.Digest.Message" xml:space="preserve"><value>必须提供完整的 SHA256 摘要。</value></data>
+	<data name="SharedDataset.Invalid.Message" xml:space="preserve"><value>共享数据集定义存在结构错误。</value></data>
+	<data name="SharedDataset.UnusedParameter.Message" xml:space="preserve"><value>公开参数没有对应的映射。</value></data>
+	<data name="Dataset.SingleTarget.Message" xml:space="preserve"><value>委托必须只有一个调用目标。</value></data>
+	<data name="Dataset.RowInvalid.Message" xml:space="preserve"><value>第 {0} 行与声明结构不符。</value></data>
+	<data name="Dataset.RowTooLarge.Message" xml:space="preserve"><value>第 {0} 行无法放入空批次。</value></data>
+	<data name="Dataset.RowsExceeded.Message" xml:space="preserve"><value>行数超过上限。</value></data>
+	<data name="Dataset.BatchesExceeded.Message" xml:space="preserve"><value>批次数超过上限。</value></data>
+	<data name="Query.AccessDenied.Message" xml:space="preserve"><value>当前用户无权使用此查询。</value></data>
+	<data name="Query.Mismatch.Message" xml:space="preserve"><value>查询批准或驱动与计划不符。</value></data>
+	<data name="Query.WrongEntry.Message" xml:space="preserve"><value>查询实参属于另一目录入口。</value></data>
+	<data name="Dataset.BatchTooSmall.Message" xml:space="preserve"><value>批次空间不足以保存带结构的空批次。</value></data>
+	<data name="Calculation.Groups.Message" xml:space="preserve"><value>计算分组数量超过上限。</value></data>
+	<data name="Calculation.Overflow.Message" xml:space="preserve"><value>聚合结果超出声明精度。</value></data>
+	<data name="Expression.Syntax.Message" xml:space="preserve"><value>公式语法无效或超出限制。</value></data>
+	<data name="Expression.Invalid.Message" xml:space="preserve"><value>公式在第 {0} 个字符处无效。</value></data>
+	<data name="Expression.Scope.Message" xml:space="preserve"><value>公式第 {0} 个字符处的引用超出作用域。</value></data>
+	<data name="Expression.Type.Message" xml:space="preserve"><value>公式第 {0} 个字符处的类型不相容。</value></data>
+	<data name="Expression.Context.Message" xml:space="preserve"><value>缺少公式上下文或上下文不匹配。</value></data>
+	<data name="Expression.Limit.Message" xml:space="preserve"><value>公式超过求值限制。</value></data>
+	<data name="Output.Incomplete.Message" xml:space="preserve"><value>输出未完整读取所请求的快照结果或页面。</value></data>
+	<data name="Manifest.Invalid.Message" xml:space="preserve"><value>发布清单的标识、依赖或使用关系无效。</value></data>
+	<data name="Manifest.Digest.Message" xml:space="preserve"><value>发布清单的依赖摘要不匹配。</value></data>
+	<data name="Manifest.Limit.Message" xml:space="preserve"><value>发布清单超过允许的大小限制。</value></data>
+	<data name="Catalog.InvalidContent.Message" xml:space="preserve"><value>报表正文、格式或摘要无效。</value></data>
+	<data name="Catalog.InvalidIdentity.Message" xml:space="preserve"><value>工作区或报表标识无效。</value></data>
+	<data name="Catalog.Conflict.Message" xml:space="preserve"><value>报表操作未完成（{0}）。</value></data>
+	<data name="Catalog.InvalidReceipt.Message" xml:space="preserve"><value>发布回执与原始请求不符。</value></data>
+	<data name="Catalog.InvalidActor.Message" xml:space="preserve"><value>目录操作者标识无效。</value></data>
+</root>

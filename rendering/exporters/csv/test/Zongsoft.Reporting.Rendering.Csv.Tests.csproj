@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="../src/Zongsoft.Reporting.Rendering.Csv.csproj" />
+		<Using Include="Xunit" />
+	</ItemGroup>
+</Project>

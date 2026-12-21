@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting.Messages">
+		<command name="ListByTopic" type="text" mutability="none">
+			<parameter name="Namespace" type="string" length="128" direction="input" />
+			<parameter name="Topic" type="string" length="512" direction="input" />
+			<parameter name="Timestamp" type="datetime" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT "Identifier", "Topic"
+				FROM "Messaging_Message"
+				WHERE "Namespace" = @Namespace AND "Topic" = @Topic
+				  AND ("Expiration" IS NULL OR "Expiration" > @Timestamp)
+				ORDER BY "Identifier";
+			]]></script>
+		</command>
+	</container>
+</schema>

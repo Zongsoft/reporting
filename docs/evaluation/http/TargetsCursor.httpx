@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/reporting/http">
+	<container name="Sales.Targets">
+		<command name="ByCursor">
+			<request method="GET" path="v1/by-cursor">
+				<query name="sort" value="storeId" />
+			</request>
+			<response records="/items">
+				<column name="storeId" label="门店编号" path="/store/id" type="int64" role="dimension" />
+				<column name="target" label="目标金额" path="/amount" type="decimal" precision="18" scale="2" role="measure" />
+				<key>
+					<member name="storeId" />
+				</key>
+			</response>
+			<!-- 首次仅发 size，后继传 cursor。响应根要求 last 和 next，末页 next 为 null。 -->
+			<pagination type="cursor" size="2" />
+			<consistency mode="fixed" requestHeader="X-Result-Version" responseHeader="X-Result-Version" />
+			<limits maxPages="40" maxRequests="40" />
+		</command>
+	</container>
+</schema>

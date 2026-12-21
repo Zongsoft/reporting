@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:m="http://schemas.zongsoft.com/reporting/http"
+	targetNamespace="http://schemas.zongsoft.com/reporting/http" elementFormDefault="qualified">
+	<!-- 评审样本的结构约束。跨节点、授权与资源检查由装配方执行。 -->
+	<xs:simpleType name="name">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Za-z_][A-Za-z0-9_\-]{0,63}" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="qualified">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="160" />
+			<xs:pattern value="[A-Za-z_][A-Za-z0-9_\-]{0,63}(\.[A-Za-z_][A-Za-z0-9_\-]{0,63})*" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="scalar">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="string" />
+			<xs:enumeration value="int64" />
+			<xs:enumeration value="decimal" />
+			<xs:enumeration value="boolean" />
+			<xs:enumeration value="date" />
+			<xs:enumeration value="instant" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="unsigned">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="uint16" />
+			<xs:enumeration value="uint32" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="role">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dimension" />
+			<xs:enumeration value="measure" />
+			<xs:enumeration value="detail" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="mode">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="live" />
+			<xs:enumeration value="fixed" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="flag">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="true" />
+			<xs:enumeration value="false" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="positive">
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="1" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="value">
+		<xs:attribute name="name" type="m:name" use="required" />
+		<xs:attribute name="type" type="m:scalar" use="required" />
+		<xs:attribute name="nullable" type="m:flag" default="false" />
+		<xs:attribute name="precision" type="xs:unsignedByte" />
+		<xs:attribute name="scale" type="xs:unsignedByte" />
+	</xs:attributeGroup>
+	<xs:complexType name="parameter">
+		<xs:attributeGroup ref="m:value" />
+		<xs:attribute name="canOmit" type="m:flag" default="false" />
+		<xs:attribute name="length" type="m:positive" />
+	</xs:complexType>
+	<xs:complexType name="request">
+		<xs:sequence>
+			<xs:element name="query" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:attribute name="name" type="m:name" use="required" />
+					<xs:attribute name="value" type="xs:string" />
+					<xs:attribute name="parameter" type="m:name" />
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="header" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:attribute name="name" type="m:name" use="required" />
+					<xs:attribute name="value" type="xs:string" use="required" />
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="method" type="xs:string" use="required" fixed="GET" />
+		<xs:attribute name="path" type="xs:string" use="required" />
+	</xs:complexType>
+	<xs:complexType name="response">
+		<xs:sequence>
+			<xs:element name="check" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:attribute name="path" type="xs:string" use="required" />
+					<xs:attribute name="wireType" type="m:unsigned" use="required" />
+					<xs:attribute name="context" type="m:name" use="required" />
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="column" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:attributeGroup ref="m:value" />
+					<xs:attribute name="label" type="xs:string" use="required" />
+					<xs:attribute name="path" type="xs:string" use="required" />
+					<xs:attribute name="wireType" type="m:unsigned" />
+					<xs:attribute name="role" type="m:role" use="required" />
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="key">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="member" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:attribute name="name" type="m:name" use="required" />
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="records" type="xs:string" use="required" />
+	</xs:complexType>
+	<xs:complexType name="command">
+		<xs:sequence>
+			<xs:element name="parameter" type="m:parameter" minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="request" type="m:request" />
+			<xs:element name="response" type="m:response" />
+			<xs:element name="pagination">
+				<xs:complexType>
+					<xs:attribute name="type" use="required">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="zongsoft" />
+								<xs:enumeration value="cursor" />
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="size" type="m:positive" use="required" />
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="consistency">
+				<xs:complexType>
+					<xs:attribute name="mode" type="m:mode" use="required" />
+					<xs:attribute name="requestHeader" type="m:name" />
+					<xs:attribute name="responseHeader" type="m:name" />
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="limits" minOccurs="0">
+				<xs:complexType>
+					<xs:attribute name="maxPages" type="m:positive" use="required" />
+					<xs:attribute name="maxRequests" type="m:positive" use="required" />
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="name" type="m:name" use="required" />
+	</xs:complexType>
+	<xs:element name="schema">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="container" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="command" type="m:command" maxOccurs="unbounded" />
+						</xs:sequence>
+						<xs:attribute name="name" type="m:qualified" use="required" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

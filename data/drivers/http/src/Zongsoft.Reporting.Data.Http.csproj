@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>Declarative HTTP queries and bounded streaming for report datasets.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../../../core/src/Zongsoft.Reporting.csproj" />
+		<EmbeddedResource Include="../../../../docs/evaluation/http/httpx.xsd" LogicalName="httpx.xsd" />
+	</ItemGroup>
+</Project>

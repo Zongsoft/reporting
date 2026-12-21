@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="../src/Zongsoft.Reporting.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Data.Sqlite" />
+		<PackageReference Include="Zongsoft.Data" />
+		<Using Include="Xunit" />
+		<EmbeddedResource Include="../../docs/evaluation/database/Reporting.Messages.mapping" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="../../docs/evaluation/database/messages.rptj" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="../../docs/evaluation/report-studio/regionalDaily.rpt?" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="Definitions/Examples/*.rpt?" LogicalName="%(Filename)%(Extension)" />
+	</ItemGroup>
+</Project>

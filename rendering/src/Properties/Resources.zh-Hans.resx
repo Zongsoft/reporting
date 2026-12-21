@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="Layout.Result.Message" xml:space="preserve"><value>结果“{0}”与排版要求不符或返回不完整。</value></data>
+	<data name="Layout.Limit.Message" xml:space="preserve"><value>排版所需的资源超过本次允许的上限。</value></data>
+	<data name="Layout.Overflow.Message" xml:space="preserve"><value>组件“{0}”放不进可用区域或与其他组件重叠。</value></data>
+	<data name="Layout.Unsupported.Message" xml:space="preserve"><value>当前排版器不支持组件“{0}”或其放置方式。</value></data>
+</root>

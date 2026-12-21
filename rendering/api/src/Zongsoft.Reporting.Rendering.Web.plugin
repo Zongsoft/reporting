@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<plugin name="Zongsoft.Reporting.Rendering.Web">
+	<manifest>
+		<assemblies>
+			<assembly name="Zongsoft.Reporting.Rendering.Web" />
+		</assemblies>
+		<dependencies>
+			<dependency name="Zongsoft.Reporting.Rendering" />
+		</dependencies>
+	</manifest>
+</plugin>

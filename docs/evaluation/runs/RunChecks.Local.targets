@@ -1,0 +1,19 @@
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<Project>
+	<!-- 文件式实验单独引用本机已编译的框架，不覆盖 NuGet 缓存或框架项目输出。 -->
+	<Target Name="ReportingRunReferences" BeforeTargets="CoreCompile" Condition="'$(RunFramework)' != ''">
+		<ItemGroup>
+			<RunAssembly Include="$(RunFramework)/Zongsoft.Core/src/bin/Debug/net11.0/Zongsoft.Core.dll" />
+			<RunAssembly Include="$(RunFramework)/Zongsoft.Data/src/bin/Debug/net11.0/Zongsoft.Data.dll" />
+			<RunAssembly Include="$(RunFramework)/Zongsoft.Data/drivers/sqlite/src/bin/Debug/net11.0/Zongsoft.Data.SQLite.dll" />
+			<RunAssembly Include="$(RunFramework)/Zongsoft.Data/drivers/mysql/src/bin/Debug/net11.0/Zongsoft.Data.MySql.dll" />
+			<RunAssembly Include="$(RunFramework)/Zongsoft.Data/drivers/postgres/src/bin/Debug/net11.0/Zongsoft.Data.PostgreSql.dll" />
+			<ReferencePathWithRefAssemblies Remove="@(RunAssembly)" MatchOnMetadata="Filename" />
+			<ReferencePathWithRefAssemblies Include="@(RunAssembly)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="ReportingRunAssemblies" AfterTargets="Build" Condition="'$(RunFramework)' != ''">
+		<Copy SourceFiles="@(RunAssembly)" DestinationFolder="$(TargetDir)" />
+	</Target>
+</Project>

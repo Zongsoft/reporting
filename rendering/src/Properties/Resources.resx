@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="Layout.Result.Message" xml:space="preserve"><value>The result '{0}' does not match the layout or ended unexpectedly.</value></data>
+	<data name="Layout.Limit.Message" xml:space="preserve"><value>The report layout exceeds its configured limits.</value></data>
+	<data name="Layout.Overflow.Message" xml:space="preserve"><value>The component '{0}' does not fit in the available space or overlaps another component.</value></data>
+	<data name="Layout.Unsupported.Message" xml:space="preserve"><value>The placement or component '{0}' is unsupported by this layout.</value></data>
+</root>

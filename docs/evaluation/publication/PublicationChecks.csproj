@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../ReportRepositoryChecks.cs" />
+		<ProjectReference Include="../../../core/src/Zongsoft.Reporting.csproj" />
+		<PackageReference Include="Microsoft.Data.Sqlite" />
+		<PackageReference Include="Zongsoft.Data" />
+		<PackageReference Include="Zongsoft.Data.SQLite" />
+		<PackageVersion Include="Zongsoft.Data.MySql" Version="8.1.0" />
+		<PackageReference Include="Zongsoft.Data.MySql" />
+		<PackageVersion Include="Zongsoft.Data.PostgreSql" Version="2.1.0" />
+		<PackageReference Include="Zongsoft.Data.PostgreSql" />
+	</ItemGroup>
+</Project>

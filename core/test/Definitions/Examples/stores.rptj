@@ -1,0 +1,96 @@
+{
+  "version": "0.2",
+  "name": "stores",
+  "title": "门店日报",
+  "culture": "zh-CN",
+  "parameters": [
+    {
+      "name": "day", "label": "统计日", "type": "date",
+      "required": false, "nullable": false,
+      "defaultValue": { "literal": "2026-12-16" }
+    }
+  ],
+  "datasets": [
+    {
+      "name": "sales",
+      "binding": {
+        "shared": {
+          "ref": "catalog/store-sales", "revision": 3,
+          "arguments": [{ "name": "date", "parameterName": "day" }]
+        }
+      },
+      "fields": [
+        { "name": "store", "label": "门店", "type": "string", "nullable": false, "role": "dimension" },
+        { "name": "amount", "label": "实收金额", "type": "decimal", "nullable": false,
+          "role": "measure", "precision": 18, "scale": 2 }
+      ]
+    }
+  ],
+  "reportHeader": {
+    "height": 15000,
+    "items": [
+      { "textBox": {
+        "name": "heading", "box": { "x": 0, "y": 0, "width": 180000, "height": 12000 },
+        "style": { "fontSize": 6000, "align": "center" },
+        "value": { "literal": "门店日报" }
+      } }
+    ]
+  },
+  "sections": [
+    {
+      "name": "main",
+      "page": {
+        "width": 210000, "height": 297000, "marginTop": 12000, "marginRight": 15000,
+        "marginBottom": 12000, "marginLeft": 15000
+      },
+      "pageHeader": {
+        "height": 9000,
+        "items": [
+          { "textBox": {
+            "name": "runningTitle", "box": { "x": 0, "y": 0, "width": 180000, "height": 8000 },
+            "value": { "literal": "门店实收明细" }
+          } }
+        ]
+      },
+      "body": {
+        "height": 160000,
+        "items": [
+          { "table": {
+            "name": "rows", "box": { "x": 0, "y": 0, "width": 180000, "height": 150000 },
+            "resultName": "sales", "repeatHeader": true,
+            "columns": [
+              { "field": "store", "label": "门店", "width": 80000 },
+              { "field": "amount", "label": "实收金额", "width": 100000,
+                "style": { "align": "right", "format": { "literal": "N2" } } }
+            ]
+          } }
+        ]
+      },
+      "pageFooter": {
+        "height": 9000,
+        "items": [
+          { "textBox": {
+            "name": "pageNumber", "box": { "x": 0, "y": 0, "width": 180000, "height": 8000 },
+            "style": { "align": "right" },
+            "value": { "formula": {
+              "language": "fx-v1", "text": "Concat(Globals.PageNumber, \" / \", Globals.TotalPages)"
+            } }
+          } }
+        ]
+      }
+    }
+  ],
+  "reportFooter": {
+    "height": 12000,
+    "items": [
+      { "card": {
+        "name": "grandTotal", "box": { "x": 0, "y": 0, "width": 180000, "height": 10000 },
+        "resultName": "sales", "field": "amount", "aggregate": "sum", "label": "实收合计"
+      } }
+    ]
+  },
+  "extensions": [
+    { "namespace": "urn:example:authoring", "name": "accent", "revision": 1,
+      "required": false, "value": "A&B <预览>" }
+  ]
+}

@@ -1,0 +1,3 @@
+目录|职责|归属边界|代表类型
+Layout|布局和分页|度量、换行、分页、页码与重复表头共用公共库的物理页模型。与数据源查询分页分开。|PageLayout、ReportLayout
+Components|组件呈现|组件生成定位片段。文件模型归 Definitions，浏览器交互归 web，子报表只读预取结果。|TablixRenderer

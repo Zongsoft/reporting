@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+	<resheader name="version"><value>2.0</value></resheader>
+	<resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+	<resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+	<data name="DataSource.Duplicate.Message" xml:space="preserve"><value>The source already exists in this workspace.</value></data>
+	<data name="Storage.ConnectionRequired.Message" xml:space="preserve"><value>Configure Reporting:Storage:Connection for this management database.</value></data>
+	<data name="Storage.DriverUnavailable.Message" xml:space="preserve"><value>The configured management storage driver is unavailable.</value></data>
+	<data name="Storage.InvalidDriver.Message" xml:space="preserve"><value>Missing or unsupported management storage configuration.</value></data>
+	<data name="Storage.PathRequired.Message" xml:space="preserve"><value>Configure an absolute SQLite path in Reporting:Storage:Connection.</value></data>
+	<data name="Snapshot.Root.Message" xml:space="preserve"><value>Configure an absolute private local directory for Reporting:Storage:Snapshots.</value></data>
+	<data name="Snapshot.Unsafe.Message" xml:space="preserve"><value>The snapshot path contains a link or an unexpected item.</value></data>
+	<data name="Snapshot.Conflict.Message" xml:space="preserve"><value>The snapshot candidate already exists.</value></data>
+	<data name="Snapshot.Closed.Message" xml:space="preserve"><value>The snapshot writer is busy, closed or has failed.</value></data>
+	<data name="Snapshot.Part.Message" xml:space="preserve"><value>A part must be nonempty, within the size limit and written in sequence.</value></data>
+	<data name="Catalog.InvalidContent.Message" xml:space="preserve"><value>The stored report state, manifest or content is incomplete or invalid.</value></data>
+	<data name="Catalog.InvalidReceipt.Message" xml:space="preserve"><value>The stored publication receipt is incomplete or invalid.</value></data>
+	<data name="Catalog.Ambient.Message" xml:space="preserve"><value>Catalog operations require an independent transaction scope.</value></data>
+	<data name="Catalog.Decision.Message" xml:space="preserve"><value>Unable to confirm the catalog write ({0}).</value></data>
+	<data name="Catalog.Unsupported.Message" xml:space="preserve"><value>The configured storage driver has no report catalog implementation.</value></data>
+	<data name="Catalog.Actor.Message" xml:space="preserve"><value>An authenticated identity with a unique actor identifier is required.</value></data>
+</root>

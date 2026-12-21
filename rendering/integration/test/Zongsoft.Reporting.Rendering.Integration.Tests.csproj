@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="../../src/Zongsoft.Reporting.Rendering.csproj" />
+		<ProjectReference Include="../../providers/html/src/Zongsoft.Reporting.Rendering.Html.csproj" />
+		<ProjectReference Include="../../exporters/csv/src/Zongsoft.Reporting.Rendering.Csv.csproj" />
+		<ProjectReference Include="../../../storages/src/Zongsoft.Reporting.Storages.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<EmbeddedResource Include="../../../docs/evaluation/report-studio/regionalDaily.rpt?" LogicalName="%(Filename)%(Extension)" />
+	</ItemGroup>
+</Project>

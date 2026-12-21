@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>HTML pages from fixed report layouts.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../../../core/src/Zongsoft.Reporting.csproj" />
+	</ItemGroup>
+</Project>

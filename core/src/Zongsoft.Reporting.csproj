@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>Common report definitions, data, runtime, subscriptions and output contracts.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Zongsoft.Core" />
+		<InternalsVisibleTo Include="Zongsoft.Reporting.Tests" />
+	</ItemGroup>
+</Project>

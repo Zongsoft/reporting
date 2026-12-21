@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/reporting/http">
+	<container name="Discussions.Forums">
+		<command name="List">
+			<request method="GET" path="Discussions/Forums">
+				<query name="sort" value="ForumId" />
+				<header name="X-Data-Schema" value="SiteId,ForumId,GroupId,Name" />
+				<header name="X-Json-Behaviors" value="casing:camel" />
+			</request>
+			<response records="">
+				<check path="/siteId" wireType="uint32" context="siteId" />
+				<column name="forumId" label="论坛编号" path="/forumId" type="int64" wireType="uint16" role="dimension" />
+				<column name="groupId" label="分组编号" path="/groupId" type="int64" wireType="uint16" role="dimension" />
+				<column name="name" label="论坛名称" path="/name" type="string" role="detail" />
+				<key>
+					<member name="forumId" />
+				</key>
+			</response>
+			<pagination type="zongsoft" size="2" />
+			<consistency mode="live" />
+			<limits maxPages="20" maxRequests="20" />
+		</command>
+	</container>
+</schema>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/reporting/http">
+	<!-- 设计用接口。请求和响应字段均为本样例约定。 -->
+	<container name="Sales.Targets">
+		<command name="Daily">
+			<parameter name="date" type="date" />
+			<parameter name="channel" type="string" length="16" canOmit="true" />
+			<parameter name="region" type="string" length="64" />
+			<request method="GET" path="v1/daily-targets">
+				<query name="area" parameter="region" />
+				<query name="day" parameter="date" />
+				<query name="channel" parameter="channel" />
+				<query name="sort" value="storeId" />
+			</request>
+			<response records="/result/items">
+				<column name="storeId" label="门店编号" path="/store/id" type="int64" role="dimension" />
+				<column name="target" label="目标金额" path="/amount" type="decimal" precision="18" scale="2" role="measure" />
+				<key>
+					<member name="storeId" />
+				</key>
+			</response>
+			<pagination type="zongsoft" size="50" />
+			<consistency mode="fixed" requestHeader="X-Result-Version" responseHeader="X-Result-Version" />
+			<limits maxPages="40" maxRequests="42" />
+		</command>
+	</container>
+</schema>

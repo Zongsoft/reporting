@@ -1,0 +1,4 @@
+<Solution>
+	<Project Path="src/Zongsoft.Reporting.Rendering.Csv.csproj" />
+	<Project Path="test/Zongsoft.Reporting.Rendering.Csv.Tests.csproj" />
+</Solution>

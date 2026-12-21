@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报表引擎 · 开发进度 | Zongsoft.Reporting</title>
+<style>
+:root{--ink:#112d3e;--muted:#506779;--line:#dce4e8;--paper:#fff;--sea:#007364;--font:system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:88px}body{margin:0;background:#f3f6f7;color:var(--ink);font:14px/1.65 var(--font)}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a{color:inherit;text-decoration:none}button{border:none;background:none;padding:0;text-align:left}button:hover,a:hover{color:var(--sea);text-decoration:underline;text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #17ad95;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:.02em}h2{font-size:19px}h3{font-size:16px}small,.small,.dim{font-size:13px;color:var(--muted)}.wrap{width:min(1210px,92%);margin:auto}.row,header>.wrap,nav,.lead,.spread,.sub,.filters,.line,.metric,.actions{display:flex;align-items:center;gap:14px}.spread,header>.wrap,.lead,.sub{justify-content:space-between}.row,.spread,.filters,.actions{flex-wrap:wrap}
+header{background:#112d3e;color:white;position:sticky;top:0;z-index:2}header>.wrap{min-height:64px}.brand{font-size:18px;display:flex;align-items:center;gap:11px;font-weight:650}.brand svg{width:29px;height:29px}nav{gap:26px}nav a{display:block;padding:20px 0 17px;border-bottom:3px solid transparent;color:#cfdee5;font-weight:550}nav a:hover,nav a[aria-current]{color:#fff;text-decoration:none;border-color:#48d7b8}
+main{min-height:75vh}.lead{padding:26px 0 21px;flex-wrap:wrap}.stamp{color:#4c6374;font-size:13px}.stamp:before{content:"";display:inline-block;width:7px;height:7px;background:var(--sea);border-radius:50%;margin:0 7px 1px 0}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #213e4a03;padding:23px 25px;min-width:0}.duo{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}.current{background:#123f47;color:white;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:11px;justify-content:space-between;border:0}.current:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 101% -40%,#21887777,transparent 65%);pointer-events:none}.current>*{position:relative}.current .small{color:#b4e8dc}.current h2{font-size:22px;line-height:1.45;overflow-wrap:anywhere}.current p{color:#daedef}.go,.plain{border-radius:7px;padding:8px 14px;font-weight:600}.go{background:#a4f0d7;color:#123f47}.plain{border:1px solid #b6c9ce;background:white;font-size:13px}
+.metric{align-items:baseline;gap:8px;flex-wrap:wrap;margin:7px 0 13px}.big{font:650 39px/1.2 var(--font);font-variant-numeric:tabular-nums;color:var(--sea)}.pct{margin-left:auto;font-size:21px;font-variant-numeric:tabular-nums}
+.bar{display:flex;border-radius:5px;height:9px;width:100%;background:#e7edf0;overflow:hidden}.bar span{display:block;background:var(--tone,var(--sea))}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 16px;margin-top:17px}.stats button{display:flex;align-items:center;gap:6px;font-size:13px}.stats b{margin-left:auto;font-size:16px}.dot{width:9px;height:9px;border-radius:3px;background:var(--tone)}.s0{--tone:#00846e;--text:#006853;--bg:#e0f5ed}.s1{--tone:#ce8215;--text:#925604;--bg:#fff1d8}.s2{--tone:#247ab6;--text:#175b91;--bg:#e5f1ff}.s3{--tone:#8674bd;--text:#5e499d;--bg:#f0ebfb}.s4{--tone:#d4dfe6;--text:#466075;--bg:#edf2f5}.s5{--tone:#cc4249;--text:#ac2730;--bg:#ffe9e8}
+.badge,.id{font-size:12px;font-weight:600;display:inline-block;border-radius:5px;background:var(--bg,#edf3f6);color:var(--text,#355161);padding:3px 8px;white-space:nowrap;vertical-align:middle}.id,.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}.id{margin-right:6px}.sub{margin:24px 0 12px;gap:8px;flex-wrap:wrap}.more{font-weight:600;color:var(--sea)}.tip{font-size:13px;margin-top:13px;line-height:1.7;color:var(--muted)}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.checks>div+div{border-left:1px solid var(--line);padding-left:24px}.checks p,.route p{margin-top:6px}.checks strong{font-size:14px}.stage{display:grid;grid-template-columns:46px minmax(180px,1fr) 1.85fr minmax(110px,.6fr) 78px;align-items:center;gap:18px;padding:16px 21px}.sheet{padding:0;overflow:hidden}.sheet>*+*{border-top:1px solid var(--line)}.stage.active{background:#edfaf6;box-shadow:inset 4px 0 #00846e}.stage p{font-size:13px}.stage .bar{height:6px;margin-top:5px}.stage h3{font-size:15px}.stage .num{font-size:17px;color:var(--muted)}
+.filters{gap:9px;margin-bottom:14px}input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #c8d6db;border-radius:7px;background:white;font-size:14px}.filters input{flex:2 1 232px}.filters select{flex:1 1 125px;text-overflow:ellipsis}.task{display:grid;grid-template-columns:66px 84px minmax(210px,1.4fr) minmax(170px,1.6fr) 105px;gap:14px;padding:15px 21px;align-items:center;width:100%;font-size:14px}.task:hover{background:#f3fbf8;text-decoration:none}.task b{overflow-wrap:anywhere}.task .dim{display:block;overflow-wrap:anywhere}.heading{background:#f8fafb;font-weight:600;color:#445d6b;font-size:13px}.heading:hover{background:#f8fafb}.muted{color:var(--muted)}.empty{padding:50px;text-align:center}.foot{border-top:1px solid var(--line);padding:18px 0 28px;margin-top:30px}.route{padding:18px 22px}.route h3{margin-top:5px}.route details{margin-top:8px}.route summary{cursor:pointer;color:var(--sea)}code{font:13px/1.7 Consolas,monospace;color:#415e6e;white-space:pre-wrap;overflow-wrap:anywhere}dialog{width:min(690px,94vw);max-height:89vh;border:none;border-radius:14px;color:var(--ink);padding:0;box-shadow:0 25px 90px #001a2e36}dialog::backdrop{background:#0d253765}.dialogbody{padding:22px 26px 28px}.dialoghead{position:sticky;top:0;padding:15px 26px;background:white;border-bottom:1px solid var(--line)}.dialogbody h2{font-size:23px;overflow-wrap:anywhere}.dialogbody h3{margin:18px 0 4px;font-size:14px;color:var(--sea)}.dialogbody p{overflow-wrap:anywhere}.dialogbody .id{margin-bottom:5px}.id[data-task]{white-space:normal;overflow-wrap:anywhere;max-width:100%}.evidence{padding:10px 13px;border-radius:8px;background:#f2f6f7}.dialoghead button{font-size:14px}.mini{margin-top:12px}.mini button{margin:3px 8px 3px 0}
+@media(max-width:850px){.duo,.checks{grid-template-columns:1fr}.checks>div+div{border-left:none;border-top:1px solid var(--line);padding:14px 0 0}.checks{gap:14px}.stage{grid-template-columns:30px 1fr 80px;gap:8px}.stage p,.stage .progress{grid-column:2/-1}.stage .more{grid-column:3;grid-row:1}.task{grid-template-columns:48px 78px 1fr;gap:8px;padding:13px}.task>.dim{grid-column:1/-1}.heading{display:none}header>.wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}nav{justify-content:space-between;gap:4px}nav a{padding:10px 0 8px}.lead{padding:17px 0}.card:not(.sheet){padding:18px}.brand{font-size:16px}.stats{column-gap:12px}.stats button{font-size:12px}.stats b{font-size:14px}.stage{padding:14px}h1{font-size:24px}.wrap{width:93%}.filters select{flex-basis:40%}.filters input{flex-basis:100%}.stage .progress{display:flex;align-items:center;gap:10px}.stage .progress small{white-space:nowrap}.dialogbody{padding:17px}html{scroll-padding-top:110px}}
+@media(max-width:400px){.stats{grid-template-columns:repeat(2,1fr)}.task{grid-template-columns:52px 1fr}.task>div{grid-column:1/-1}}
+@media print{header,.plain,.filters,.go,.more,dialog,.foot{display:none}.card,.current{color:black;background:white}.current p,.current .small{color:#333}.stage,.task,.route{break-inside:avoid}.wrap{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#73e1c0" d="M2 2h28v6L11 24h19v6H2v-6L21 8H2z"/><path fill="white" d="M2 12h9l-9 8zm28 0v8h-9z"/></svg>Zongsoft.Reporting</div>
+<nav aria-label="开发计划"><a href="#overview">进度总览</a><a href="#roadmap">实施路线</a><a href="#tasks">任务清单</a><a href="#checks">验收记录</a></nav></div></header>
+<main class="wrap"><div class="lead"><h1 id="title">报表引擎开发进度</h1><span class="stamp" id="stamp"></span></div>
+<section id="overview"></section>
+<section id="roadmap" hidden></section>
+<section id="tasks" hidden>
+<div class="filters"><input id="query" type="search" placeholder="搜索编号、能力或验收条件" aria-label="搜索任务"><select id="phase" aria-label="阶段"></select><select id="status" aria-label="状态"></select><select id="owner" aria-label="项目"></select><select id="ready" aria-label="依赖"><option value="">全部依赖</option><option value="yes">前置已满足</option><option value="no">等待前置</option></select><button id="reset" class="plain">清除筛选</button></div>
+<div class="sub"><span id="count" aria-live="polite"></span><button class="plain" id="export">导出筛选结果 CSV</button></div>
+<div id="list" class="card sheet"></div>
+</section>
+<section id="checks" hidden></section>
+<noscript>离线进度页需要浏览器启用 JavaScript。</noscript></main>
+<footer class="wrap"><div class="spread foot small"><span>报表引擎 · 仓库核实进度</span><span>离线可用　按任务数量统计，未按工时加权</span></div></footer>
+<dialog id="detail" aria-labelledby="dt"><div class="dialoghead spread"><div id="dh"></div><button id="close" class="plain">关闭 ×</button></div><div id="body" class="dialogbody"></div></dialog>
+<script id="baseline" type="application/json">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id)
+const {updated,states,phases,tasks,checks,gates,next,projects,head,table}=JSON.parse($('baseline').textContent)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const byId=id=>tasks.find(t=>t.id===id)
+const done=t=>t.status==='已完成'
+const counts=states.map(s=>tasks.filter(t=>t.status===s).length)
+const badge=s=>'<span class="badge s'+states.indexOf(s)+'">'+s+'</span>'
+const idTag=t=>'<button class="id" data-task="'+t.id+'">'+t.id+'　'+esc(t.title)+'</button>'
+const detailLink=t=>'<button class="more" data-task="'+t.id+'">'+esc(t.title)+'　›</button>'
+const percent=(n,total)=>Math.round(n*1000/total)/10+'%'
+const statBars=counts.map((n,i)=>'<span class="s'+i+'" style="width:'+(100*n/tasks.length)+'%"></span>').join('')
+const statLinks=states.map((s,i)=>'<button data-status="'+s+'"><span class="dot s'+i+'"></span>'+s+'<b>'+counts[i]+'</b></button>').join('')
+const pick=byId(next), phase=phases.find(p=>p.done<p.total)
+const finished=tasks.filter(done).reverse().sort((a,b)=>b.date.localeCompare(a.date))
+const blocked=tasks.filter(t=>t.status==='受阻')
+const stage=p=>'<div class="stage '+(p===phase?'active':'')+'"><span class="num">'+p.id+'</span><div><small>'+p.group+(p===phase?' · 当前阶段':'')+'</small><h3>'+esc(p.title)+'</h3></div><p>'+esc(p.gate)+'</p><div class="progress"><small>'+p.done+' / '+p.total+' 项</small><div class="bar"><span style="width:'+percent(p.done,p.total)+'"></span></div></div><button class="more" data-phase="'+p.id+'">查看任务 ›</button></div>'
+const group=(name,link,label)=>'<div class="sub"><h2>'+name+'</h2>'+(link?'<a class="more" href="#'+link+'">'+label+' ›</a>':'')+'</div>'
+$('stamp').textContent='最近核实　'+updated
+const summary=checks.slice(0,3).map(c=>'<div><small>'+esc(c.date)+'</small><br><strong>'+esc(c.scope)+'</strong><p>'+esc(c.result)+'</p></div>').join('')
+const latest=finished.slice(0,4).map(t=>'<div class="route"><div class="spread"><div><span class="id">'+t.id+'</span>'+detailLink(t)+'</div><small>'+t.date+'</small></div><p>'+esc(t.check)+'</p></div>').join('')
+const nextCard=pick?'<div class="small">'+(pick.status==='进行中'?'正在实施':'建议下一项')+'　/　'+pick.phase+' '+esc(phases[+pick.phase].title)+'</div><h2>'+pick.id+'　'+esc(pick.title)+'</h2><p>'+esc(pick.scope)+' '+esc(pick.check)+'</p><button class="go" data-task="'+pick.id+'">查看范围与前置任务　→</button>':'<h2>'+(counts[0]===tasks.length?'全部任务已完成':'请查看尚未解除的阻碍')+'</h2>'
+$('overview').innerHTML='<div class="duo"><div class="card"><div class="spread"><h2>总体进度</h2><a class="more" href="#tasks">全部任务 ›</a></div><div class="metric"><span class="big">'+counts[0]+'</span><span class="muted">/ '+tasks.length+' 项已完成</span><strong class="pct">'+percent(counts[0],tasks.length)+'</strong></div><div class="bar">'+statBars+'</div><div class="stats">'+statLinks+'</div><p class="tip">仅计入通过验收的任务。部分实现、设计稿和独立试验均不计入完成数。</p></div><div class="card current">'+nextCard+'</div></div>'+
+(blocked.length?group('当前受阻')+'<div class="card sheet">'+blocked.map(t=>'<div class="route"><div class="spread">'+idTag(t)+'<small>阶段 '+t.phase+' · '+esc(phases[+t.phase].title)+'</small></div><p>'+esc(t.note)+'</p>'+'</div>').join('')+'</div>':'')+
+group('最近验证','checks','全部记录')+'<div class="card checks">'+summary+'</div>'+
+group('近期实施路线','roadmap','查看全部阶段')+'<div class="card sheet">'+phases.slice(Math.max(0,(phase?+phase.id:phases.length)-1)).slice(0,4).map(stage).join('')+'</div>'+
+group('最近完成','tasks','查看任务清单')+'<div class="card sheet">'+latest+'</div>'
+$('roadmap').innerHTML='<p>先让区域日报从定义运行到可重读的页面和记录，再接入发布与运行仓储。编号表示推荐顺序，任务详情列出实际依赖。</p>'+
+[...new Set(phases.map(p=>p.group))].map(g=>group(g)+'<div class="card sheet">'+phases.filter(p=>p.group===g).map(stage).join('')+'</div>').join('')+
+group('快照专项 · 与总体阶段分开统计')+'<div class="card sheet">'+tasks.filter(t=>/^S\d/.test(t.id)).map(t=>'<div class="route">'+badge(t.status)+'　'+idTag(t)+'　阶段 '+t.phase+'<p>'+esc(t.check)+'</p></div>').join('')+'</div>'
+$('checks').innerHTML='<p>每项记录只覆盖列明的验证范围。点击已完成任务可核实验收标准和证据文件。</p>'+group('构建与验证')+'<div class="card sheet">'+checks.map(c=>'<div class="route"><small>'+c.date+'</small><h3>'+esc(c.scope)+'</h3><p>'+esc(c.result)+'</p><details><summary>复核命令</summary><code>'+esc(c.command)+'</code></details></div>').join('')+'</div>'+
+group('已完成任务 · '+finished.length+' 项')+'<div class="card sheet">'+finished.map(t=>'<div class="route"><small>'+t.date+'　</small>'+idTag(t)+'<p>'+esc(t.check)+'</p></div>').join('')+'</div>'+
+group('交付验收标准 · U1 至 U9')+'<p>以下为试点放行条件。是否通过以 '+idTag(byId('E02'))+' '+idTag(byId('E03'))+' 的验收记录为准。</p><div class="card sheet mini">'+gates.map(([id,name,pass,proof])=>'<div class="route"><h3>'+id+'　'+esc(name)+'</h3><p>'+esc(pass)+'</p><small>所需证据　'+esc(proof)+'</small></div>').join('')+'</div>'
+const opts=(id,label,items)=>$(id).innerHTML='<option value="">'+label+'</option>'+items.map(([key,value])=>'<option value="'+key+'">'+esc(value)+'</option>').join('')
+opts('phase','全部阶段',phases.map(p=>[p.id,p.id+' '+p.title]))
+opts('status','全部状态',states.map(s=>[s,s]))
+opts('owner','全部项目',projects.map(p=>[p.key,p.name]))
+let filtered=[]
+function list(){
+ const query=$('query').value.toLowerCase().trim().split(/\s+/)
+ const [ph,status,owner,ready]=['phase','status','owner','ready'].map(id=>$(id).value)
+ filtered=tasks.filter(t=>(!ph||t.phase===ph)&&(!status||status===t.status)&&(!owner||t.owners.includes(owner))&&
+ (!ready||(!done(t)&&(ready==='yes'?!t.pending.length:t.pending.length)))&&query.every(q=>byId(q.toUpperCase())?t.id===q.toUpperCase():[t.id,t.title,t.scope,t.area,t.check,t.note,t.dir,...t.names,...t.evidence].join(' ').toLowerCase().includes(q)))
+ $('count').textContent='显示 '+filtered.length+' / '+tasks.length+' 项　·　其中已完成 '+filtered.filter(done).length+' 项'
+ $('export').disabled=!filtered.length
+ $('list').innerHTML=filtered.length?'<div class="task heading"><span>编号</span><span>状态</span><span>任务与阶段</span><span>验收条件</span><span>依赖情况</span></div>'+filtered.map(t=>'<button class="task" data-task="'+t.id+'"><span class="num">'+t.id+'</span><span>'+badge(t.status)+'</span><div><b>'+esc(t.title)+'</b><span class="dim">'+t.phase+' '+esc(phases[+t.phase].title)+'</span></div><span class="dim">'+esc(t.check)+'</span><span class="dim">'+(done(t)?'已核实':t.pending.length?'等待 '+t.pending.length+' 项':'前置已满足')+'　›</span></button>').join(''):'<div class="empty">没有匹配的任务。请更换关键词或清除筛选。</div>'
+}
+function openTask(t){
+ const p=phases[+t.phase]
+ const item=(label,content)=>'<h3>'+label+'</h3><p>'+content+'</p>'
+ const links=items=>items.map(x=>idTag(x)+badge(x.status)+'<br>').join('')||'无'
+ $('dh').innerHTML='<span class="id">'+t.id+'</span>'+badge(t.status)+'　'+p.id+' '+esc(p.title)
+ $('body').innerHTML='<h2 id="dt">'+esc(t.title)+'</h2><small>'+esc(t.area)+'　·　'+(t.date==='-'?'待核实':'核实于 '+t.date)+'</small>'+
+ (t.note==='-'?'':item('当前进展与缺口',esc(t.note)))+item('实施范围',esc(t.scope))+item('验收条件',esc(t.check))+
+ (t.evidence.length?'<h3>'+(done(t)?'验收证据':t.status==='已设计'?'设计依据 · 待实现':'现有依据 · 尚未通过整项验收')+'</h3><div class="evidence">'+t.evidence.map(f=>'<code>'+esc(f)+'</code>').join('<br>')+'</div>':'')+
+ item('前置任务',links(t.depends.map(byId)))+item('直接后续',links(tasks.filter(x=>x.depends.includes(t.id))))+item('主要风险',esc(p.risk))+
+ item('负责位置',esc(t.dir))+'<small>'+esc(t.names.join(' · '))+'</small>'
+ if(!$('detail').open)$('detail').showModal()
+ $('detail').scrollTop=0
+ $('close').focus()
+}
+const pages={overview:'报表引擎开发进度',roadmap:'实施路线',tasks:'任务清单',checks:'验收记录'}
+function route(){
+ let id=location.hash.slice(1)
+ if(!Object.hasOwn(pages,id))id='overview'
+ for(const key of Object.keys(pages))$(key).hidden=key!==id
+ for(const a of document.querySelectorAll('nav a'))a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')
+ $('title').textContent=pages[id]
+ if(id==='tasks')list()
+ window.scrollTo(0,0)
+}
+function reset(){for(const e of document.querySelectorAll('.filters input,.filters select'))e.value=''}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.task)openTask(byId(b.dataset.task))
+ if(b.dataset.phase||b.dataset.status){reset();$('phase').value=b.dataset.phase||'';$('status').value=b.dataset.status||'';location.hash='tasks';route()}
+})
+$('close').onclick=()=>$('detail').close()
+$('reset').onclick=()=>{reset();list()}
+for(const e of document.querySelectorAll('.filters input,.filters select'))e.oninput=list
+$('export').onclick=()=>{
+ const selected=new Set(filtered.map(t=>t.id))
+ const rows=[head,...table.filter(row=>selected.has(row[0]))]
+ const csv=rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv,'\r\n'],{type:'text/csv;charset=utf-8'}))
+ a.download='报表引擎-功能清单-'+updated+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+window.onhashchange=route
+route()
+</script>
+</body>
+</html>

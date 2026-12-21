@@ -1,0 +1,7 @@
+<Solution>
+	<Project Path="src/Zongsoft.Reporting.Storages.csproj" />
+	<Project Path="test/Zongsoft.Reporting.Storages.Tests.csproj" />
+
+	<Project Path="api/src/Zongsoft.Reporting.Storages.Web.csproj" />
+	<Project Path="api/test/Zongsoft.Reporting.Storages.Web.Tests.csproj" />
+</Solution>

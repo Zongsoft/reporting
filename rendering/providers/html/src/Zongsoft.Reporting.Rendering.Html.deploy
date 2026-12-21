@@ -1,0 +1,3 @@
+artifacts/Zongsoft.Reporting.Rendering.Html.plugin
+lib/${Framework}/Zongsoft.Reporting.Rendering.Html.dll
+lib/${Framework}/*/Zongsoft.Reporting.Rendering.Html.resources.*

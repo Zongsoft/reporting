@@ -1,0 +1,44 @@
+键|归属|名称|目录|编译依赖|职责
+core|报表公共库|Zongsoft.Reporting|core/src|-|报表定义、表达式、发布、授权、数据执行与计算、运行与快照、订阅、渲染契约及通用实现
+storage|系统存储|Zongsoft.Reporting.Storages|storages/src|core|借助 Zongsoft.Data 实现目录、覆盖发布、订阅和运行等仓储，处理事务、租约、映射和迁移
+render|分页排版|Zongsoft.Reporting.Rendering|rendering/src|core|度量、组件定位与物理分页，向页面输出插件提供统一版面
+storageapi|接口插件|Zongsoft.Reporting.Storages.Web|storages/api/src|storage|目录、数据源及数据集的管理与预览，发布、订阅和运行记录
+renderapi|接口插件|Zongsoft.Reporting.Rendering.Web|rendering/api/src|render|查看器分页、申请导出与领取已授权产物
+mysql|数据驱动|Zongsoft.Reporting.Data.MySql|data/drivers/mysql/src|core|MySQL 业务源、受管查询、参数绑定和结构发现
+http|数据驱动|Zongsoft.Reporting.Data.Http|data/drivers/http/src|core|外部 Web API 请求、认证、分页和结果路径映射
+mssql|数据驱动|Zongsoft.Reporting.Data.MsSql|data/drivers/mssql/src|core|SQL Server 业务源与存储过程
+postgres|数据驱动|Zongsoft.Reporting.Data.PostgreSql|data/drivers/postgres/src|core|PostgreSQL 业务源、参数类型与架构
+sqlite|数据驱动|Zongsoft.Reporting.Data.SQLite|data/drivers/sqlite/src|core|隔离元数据库的只读 SQLite 文件来源
+duckdb|数据驱动|Zongsoft.Reporting.Data.DuckDB|data/drivers/duckdb/src|core|DuckDB 报表适配预留，通过驱动契约评估。交付工期另估
+tdengine|数据驱动|Zongsoft.Reporting.Data.TDengine|data/drivers/tdengine/src|core|TDengine 时序窗口、标签、精度和范围约束
+odbc|数据驱动|Zongsoft.Reporting.Data.Odbc|data/drivers/odbc/src|core|按节点能力适配 DSN、位置参数与类型映射
+excel|数据驱动|Zongsoft.Reporting.Data.Excel|data/drivers/excel/src|core|Excel 文件读取、类型映射、字段预览和错误定位
+csv|数据驱动|Zongsoft.Reporting.Data.Csv|data/drivers/csv/src|core|Csv 文件读取、类型映射、字段预览和错误定位
+json|数据驱动|Zongsoft.Reporting.Data.Json|data/drivers/json/src|core|Json 文件读取、类型映射、字段预览和错误定位
+xml|数据驱动|Zongsoft.Reporting.Data.Xml|data/drivers/xml/src|core|Xml 文件读取、类型映射、字段预览和错误定位
+outhtml|输出扩展|Zongsoft.Reporting.Rendering.Html|rendering/providers/html/src|core|将固定分页结果投影为查看器页面和打印 HTML
+outpdf|输出扩展|Zongsoft.Reporting.Rendering.Pdf|rendering/exporters/pdf/src|core|按固定版面输出 PDF，处理字体和图表
+outspreadsheet|输出扩展|Zongsoft.Reporting.Rendering.Spreadsheet|rendering/exporters/spreadsheet/src|core|按已授权的类型化快照输出 XLSX 明细和汇总
+outcsv|输出扩展|Zongsoft.Reporting.Rendering.Csv|rendering/exporters/csv/src|core|从获准的结果列流式导出 CSV
+outjson|输出扩展|Zongsoft.Reporting.Rendering.Json|rendering/exporters/json/src|core|JSON 结果导出插件预留，按 M09 契约评估。交付工期另估
+outxml|输出扩展|Zongsoft.Reporting.Rendering.Xml|rendering/exporters/xml/src|core|XML 结果导出插件预留，按 M09 契约评估。交付工期另估
+smtp|投递通道|Zongsoft.Reporting.Subscriptions.Channels.Smtp|channels/smtp/src|core|实现邮件投递、发送失败分类与回执，按需装配到投递端
+script|隔离插件|Zongsoft.Reporting.Scripting|externals/scripting/src|core|独立受限 Daemon 运行自定义 C# 脚本，仅读获准的结果
+httptest|测试|Zongsoft.Reporting.Data.Http.Tests|data/drivers/http/test|http|HTTP 声明、分页终点及共享查询
+htmltest|测试|Zongsoft.Reporting.Rendering.Html.Tests|rendering/providers/html/test|outhtml|HTML 输出与物理定位
+csvtest|测试|Zongsoft.Reporting.Rendering.Csv.Tests|rendering/exporters/csv/test|outcsv|CSV 记录流与转义
+ctest|测试|Zongsoft.Reporting.Tests|core/test|core|定义、公式、授权、取数、运行与订阅、记录和页面分派、命名空间依赖与装配约束
+stest|测试|Zongsoft.Reporting.Storages.Tests|storages/test|storage|元数据迁移、并发发布、原子提交、租约与任务恢复
+itest|集成测试|Zongsoft.Reporting.Rendering.Integration.Tests|rendering/integration/test|render,outhtml,outcsv,storage|在相同快照上核实布局、记录和页面输出
+rtest|测试|Zongsoft.Reporting.Rendering.Tests|rendering/test|render|物理分页、组件度量与布局回归
+storageapitest|测试|Zongsoft.Reporting.Storages.Web.Tests|storages/api/test|storageapi|资源管理控制器、授权及存储模块的装配
+renderapitest|测试|Zongsoft.Reporting.Rendering.Web.Tests|rendering/api/test|renderapi|页面与导出控制器、领取授权及渲染模块的装配
+adapter|外部接入|业务适配器|外部/适配器|core|由接入方独立构建。只通过 Zongsoft.Reporting 包接入身份、用户、范围、业务命令与回调。
+web|前端|zongsoft-reporting-web|web|-|独立部署的 React 和 TypeScript 应用，通过 /api/ 访问后端，分路由加载门户、设计器、查看器、自助分析和大屏
+database|目录|管理数据库脚本|storages/database|-|SQLite、PostgreSQL 与 MySQL 管理库的安装及升级脚本，独立于运行期访问代码
+specs|目录|双格式样本|core/test/Definitions/Examples|-|校验当前 0.2 的 JSON 与 XML 样例及其双向往返。
+ops|目录|宿主装配与运维|hosting|-|单站点 Web API、Daemon 插件宿主与 .deploy 清单、插件分发、健康检查与 ZeroMQ 连接模板
+fixtures|外部接入|客户资源包|外部/业务资源|-|接入方维护的模板、列映射、品牌和脱敏样本。仓库内只保留通用测试样本。
+e2e|目录|宿主集成测试|hosting/test|-|验证宿主启动、站点装配、Hangfire 定时任务、健康检查与跨进程流程。浏览器交互在 web/tests 验证
+release|目录|构建与交付|build.cake|-|编译、测试与插件 NuGet 包。站点部署和安装包使用 hosting 下的 deploy 与 pack
+guides|目录|文档与验收|docs|-|规范、使用手册、实施与验收记录

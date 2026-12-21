@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting.Catalog">
+		<command name="CreateDraft" type="text" mutability="insert">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="DraftVersion" type="long" direction="input" />
+			<parameter name="DraftDigest" type="binary" length="32" direction="input" />
+			<parameter name="DraftFormat" type="varchar" length="4" direction="input" />
+			<parameter name="DraftContent" type="binary" length="1048576" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_Report" ("WorkspaceId", "ReportId", "DraftVersion", "DraftDigest", "DraftFormat", "DraftContent")
+				VALUES (@WorkspaceId, @ReportId, @DraftVersion, @DraftDigest, @DraftFormat, @DraftContent)
+				ON CONFLICT ("WorkspaceId", "ReportId") DO NOTHING;
+			]]></script>
+		</command>
+
+		<command name="ReplaceDraft" type="text" mutability="update">
+			<parameter name="DraftVersion" type="long" direction="input" />
+			<parameter name="DraftDigest" type="binary" length="32" direction="input" />
+			<parameter name="DraftFormat" type="varchar" length="4" direction="input" />
+			<parameter name="DraftContent" type="binary" length="1048576" direction="input" />
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="Version" type="long" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				UPDATE "Reporting_Report"
+				SET "DraftVersion" = @DraftVersion, "DraftDigest" = @DraftDigest, "DraftFormat" = @DraftFormat, "DraftContent" = @DraftContent
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId AND "DraftVersion" = @Version;
+			]]></script>
+		</command>
+
+		<command name="LockReport" type="text" mutability="update">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				UPDATE "Reporting_Report" SET "DraftVersion" = "DraftVersion"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+		</command>
+
+		<command name="Publish" type="text" mutability="upsert">
+			<parameter name="PublicationVersion" type="int" direction="input" />
+			<parameter name="DependencyDigest" type="binary" length="32" direction="input" />
+			<parameter name="EngineVersion" type="nvarchar" length="64" direction="input" />
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="DraftVersion" type="long" direction="input" />
+			<parameter name="DraftDigest" type="binary" length="32" direction="input" />
+			<parameter name="ExpectedPublicationVersion" type="int" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_ReportPublication"
+					("WorkspaceId", "ReportId", "PublicationVersion", "DefinitionDigest", "DependencyDigest", "EngineVersion", "Format", "Content")
+				SELECT "WorkspaceId", "ReportId", @PublicationVersion, "DraftDigest", @DependencyDigest, @EngineVersion, "DraftFormat", "DraftContent"
+				FROM "Reporting_Report"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId AND "DraftVersion" = @DraftVersion AND "DraftDigest" = @DraftDigest
+				ON CONFLICT ("WorkspaceId", "ReportId") DO UPDATE SET
+					"PublicationVersion" = excluded."PublicationVersion", "DefinitionDigest" = excluded."DefinitionDigest",
+					"DependencyDigest" = excluded."DependencyDigest", "EngineVersion" = excluded."EngineVersion",
+					"Format" = excluded."Format", "Content" = excluded."Content"
+				WHERE "PublicationVersion" = @ExpectedPublicationVersion;
+			]]></script>
+		</command>
+
+		<command name="ClearUses" type="text" mutability="delete">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				DELETE FROM "Reporting_ReportDependencyUse" WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+		</command>
+
+		<command name="ClearDependencies" type="text" mutability="delete">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				DELETE FROM "Reporting_ReportDependency" WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+		</command>
+
+		<command name="AddDependency" type="text" mutability="insert">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="Kind" type="short" direction="input" />
+			<parameter name="DependencyId" type="nvarchar" length="256" direction="input" />
+			<parameter name="DependencyRevision" type="int" direction="input" />
+			<parameter name="Digest" type="binary" length="32" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_ReportDependency" ("WorkspaceId", "ReportId", "Kind", "DependencyId", "DependencyRevision", "Digest")
+				VALUES (@WorkspaceId, @ReportId, @Kind, @DependencyId, @DependencyRevision, @Digest);
+			]]></script>
+		</command>
+
+		<command name="AddUse" type="text" mutability="insert">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="Ordinal" type="int" direction="input" />
+			<parameter name="Kind" type="short" direction="input" />
+			<parameter name="DependencyId" type="nvarchar" length="256" direction="input" />
+			<parameter name="DependencyRevision" type="int" direction="input" />
+			<parameter name="Path" type="binary" length="16384" direction="input" />
+			<parameter name="PathDigest" type="binary" length="32" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_ReportDependencyUse" ("WorkspaceId", "ReportId", "Ordinal", "Kind", "DependencyId", "DependencyRevision", "Path", "PathDigest")
+				VALUES (@WorkspaceId, @ReportId, @Ordinal, @Kind, @DependencyId, @DependencyRevision, @Path, @PathDigest);
+			]]></script>
+		</command>
+
+		<command name="AddReceipt" type="text" mutability="insert">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="ActorId" type="nvarchar" length="128" direction="input" />
+			<parameter name="OperationId" type="varchar" length="32" direction="input" />
+			<parameter name="DraftVersion" type="long" direction="input" />
+			<parameter name="DraftDigest" type="binary" length="32" direction="input" />
+			<parameter name="ExpectedPublicationVersion" type="int" direction="input" />
+			<parameter name="HasExpectedDependencyDigest" type="int" direction="input" />
+			<parameter name="PublicationVersion" type="int" direction="input" />
+			<parameter name="DependencyDigest" type="binary" length="32" direction="input" />
+			<parameter name="PublishedTime" type="long" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_ReportReceipt" ("WorkspaceId", "ReportId", "ActorId", "OperationId", "DraftVersion", "DraftDigest", "ExpectedPublicationVersion", "ExpectedDependencyDigest", "PublicationVersion", "DependencyDigest", "PublishedTime")
+				VALUES (@WorkspaceId, @ReportId, @ActorId, @OperationId, @DraftVersion, @DraftDigest, @ExpectedPublicationVersion, CASE WHEN @HasExpectedDependencyDigest = 1 THEN @DependencyDigest END, @PublicationVersion, @DependencyDigest, @PublishedTime);
+			]]></script>
+		</command>
+
+		<command name="AddAudit" type="text" mutability="insert">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="ActorId" type="nvarchar" length="128" direction="input" />
+			<parameter name="OperationId" type="varchar" length="32" direction="input" />
+			<parameter name="PublicationVersion" type="int" direction="input" />
+			<parameter name="PublishedTime" type="long" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				INSERT INTO "Reporting_ReportAudit" ("WorkspaceId", "ReportId", "ActorId", "OperationId", "PublicationVersion", "PublishedTime")
+				VALUES (@WorkspaceId, @ReportId, @ActorId, @OperationId, @PublicationVersion, @PublishedTime);
+			]]></script>
+		</command>
+
+		<command name="GetAudit" type="text" mutability="none">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<parameter name="PublicationVersion" type="int" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT "ActorId", "OperationId", "PublishedTime" FROM "Reporting_ReportAudit"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId AND "PublicationVersion" = @PublicationVersion;
+			]]></script>
+		</command>
+	</container>
+</schema>

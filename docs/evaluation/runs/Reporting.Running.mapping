@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting">
+		<entity name="Running" table="Reporting_Running">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="RunId" />
+			</key>
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="RunId" type="varchar" length="32" nullable="false" sortable="true" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="PublicationVersion" type="int" nullable="false" />
+			<property name="ActorId" type="nvarchar" length="128" nullable="false" />
+			<property name="SubjectId" type="nvarchar" length="128" nullable="false" />
+			<property name="OperationId" type="varchar" length="32" nullable="false" />
+			<property name="IntentDigest" type="binary" length="32" nullable="false" />
+			<property name="Input" type="binary" length="-1" nullable="true" />
+			<property name="SubmittedTime" type="long" nullable="false" />
+			<property name="Deadline" type="long" nullable="false" />
+			<property name="ExecutionTime" type="long" nullable="true" />
+			<property name="CompletedTime" type="long" nullable="true" />
+			<property name="State" type="short" nullable="false" />
+			<property name="Stage" type="short" nullable="true" />
+			<property name="Attempt" type="int" nullable="false" />
+			<property name="LeaseId" type="varchar" length="32" nullable="true" />
+			<property name="NextTime" type="long" nullable="true" sortable="true" />
+			<property name="CancellationTime" type="long" nullable="true" />
+			<property name="ErrorCode" type="varchar" length="64" nullable="true" />
+			<property name="SnapshotId" type="varchar" length="32" nullable="true" />
+			<property name="SnapshotExpiry" type="long" nullable="true" />
+			<property name="SnapshotManifest" type="binary" length="-1" nullable="true" />
+		</entity>
+	</container>
+	<container name="Reporting.Running">
+		<command name="LockRun" type="text" mutability="update">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="RunId" type="varchar" length="32" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT "RunId","ReportId","PublicationVersion","Deadline","ExecutionTime","State","Stage","Attempt","LeaseId","NextTime","CancellationTime","SnapshotId","SnapshotExpiry","ErrorCode"
+				FROM "Reporting_Running" WHERE "WorkspaceId" = @WorkspaceId AND "RunId" = @RunId;
+			]]></script>
+			<script driver="MySql"><![CDATA[
+				SELECT `RunId`,`ReportId`,`PublicationVersion`,`Deadline`,`ExecutionTime`,`State`,`Stage`,`Attempt`,`LeaseId`,`NextTime`,`CancellationTime`,`SnapshotId`,`SnapshotExpiry`,`ErrorCode`
+				FROM `Reporting_Running` WHERE `WorkspaceId` = @WorkspaceId AND `RunId` = @RunId FOR UPDATE;
+			]]></script>
+			<script driver="PostgreSql"><![CDATA[
+				SELECT "RunId","ReportId","PublicationVersion","Deadline","ExecutionTime","State","Stage","Attempt","LeaseId","NextTime","CancellationTime","SnapshotId","SnapshotExpiry","ErrorCode"
+				FROM "Reporting_Running" WHERE "WorkspaceId" = @WorkspaceId AND "RunId" = @RunId FOR UPDATE;
+			]]></script>
+		</command>
+		<!-- 锁竞争结束后单独取时。 -->
+		<command name="GetTime" type="text" mutability="update">
+			<script driver="SQLite">SELECT CAST(unixepoch('subsec') * 1000 AS INTEGER);</script>
+			<script driver="MySql">SELECT CAST(UNIX_TIMESTAMP(CURRENT_TIMESTAMP(3)) * 1000 AS SIGNED);</script>
+			<script driver="PostgreSql">SELECT CAST(FLOOR(EXTRACT(EPOCH FROM clock_timestamp()) * 1000) AS BIGINT);</script>
+		</command>
+	</container>
+</schema>

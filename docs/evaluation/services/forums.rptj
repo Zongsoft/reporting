@@ -1,0 +1,89 @@
+{
+  "version": "0.2",
+  "name": "forums",
+  "title": "可见论坛统计",
+  "culture": "zh-CN",
+  "parameters": [
+    { "name": "group", "label": "论坛分组", "type": "int64", "required": false, "nullable": true,
+      "defaultValue": { "isNull": true } }
+  ],
+  "datasets": [
+    {
+      "name": "forums",
+      "binding": {
+        "shared": {
+          "ref": "discussions/forums", "revision": 1,
+          "arguments": [{ "name": "groupId", "parameterName": "group" }]
+        }
+      },
+      "fields": [
+        { "name": "forumId", "label": "论坛编号", "type": "int64", "nullable": false, "role": "dimension" },
+        { "name": "groupId", "label": "分组编号", "type": "int64", "nullable": false, "role": "dimension" },
+        { "name": "name", "label": "论坛名称", "type": "string", "nullable": false, "role": "detail" }
+      ]
+    },
+    {
+      "name": "groups",
+      "binding": {
+        "shared": {
+          "ref": "discussions/forums-by-group", "revision": 1,
+          "arguments": [{ "name": "groupId", "parameterName": "group" }]
+        }
+      },
+      "fields": [
+        { "name": "groupId", "label": "分组编号", "type": "int64", "nullable": false, "role": "dimension" },
+        { "name": "forumCount", "label": "可见论坛数", "type": "int64", "nullable": false, "role": "measure" }
+      ]
+    },
+    {
+      "name": "total",
+      "binding": {
+        "shared": {
+          "ref": "discussions/forum-count", "revision": 1,
+          "arguments": [{ "name": "groupId", "parameterName": "group" }]
+        }
+      },
+      "fields": [
+        { "name": "forumCount", "label": "可见论坛总数", "type": "int64", "nullable": false, "role": "measure" }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "main",
+      "page": {
+        "width": 210000, "height": 297000, "marginTop": 12000, "marginRight": 15000,
+        "marginBottom": 12000, "marginLeft": 15000
+      },
+      "body": {
+        "height": 220000,
+        "items": [
+          { "table": {
+            "name": "summary", "box": { "x": 0, "y": 0, "width": 180000, "height": 20000 },
+            "resultName": "total", "repeatHeader": false,
+            "columns": [
+              { "field": "forumCount", "label": "可见论坛总数", "width": 180000 }
+            ]
+          } },
+          { "table": {
+            "name": "breakdown", "box": { "x": 0, "y": 26000, "width": 180000, "height": 54000 },
+            "resultName": "groups", "repeatHeader": true,
+            "columns": [
+              { "field": "groupId", "label": "分组编号", "width": 60000 },
+              { "field": "forumCount", "label": "可见论坛数", "width": 120000 }
+            ]
+          } },
+          { "table": {
+            "name": "details", "box": { "x": 0, "y": 86000, "width": 180000, "height": 134000 },
+            "resultName": "forums", "repeatHeader": true,
+            "columns": [
+              { "field": "forumId", "label": "论坛编号", "width": 40000 },
+              { "field": "groupId", "label": "分组编号", "width": 40000 },
+              { "field": "name", "label": "论坛名称", "width": 100000 }
+            ]
+          } }
+        ]
+      }
+    }
+  ]
+}

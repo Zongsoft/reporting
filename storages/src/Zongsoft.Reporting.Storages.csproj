@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>Report metadata storage using Zongsoft.Data.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../core/src/Zongsoft.Reporting.csproj" />
+		<PackageReference Include="Zongsoft.Data" />
+		<None Include="../database/**/*.sql" Pack="true" PackagePath="database/" />
+		<InternalsVisibleTo Include="Zongsoft.Reporting.Storages.Tests" />
+	</ItemGroup>
+</Project>

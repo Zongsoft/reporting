@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Zongsoft Studio. All rights reserved. Licensed under the MIT License. -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting">
+		<entity name="Report" table="Reporting_Report">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+			</key>
+
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="DraftVersion" type="long" nullable="false" />
+			<property name="DraftDigest" type="binary" length="32" nullable="false" />
+			<property name="DraftFormat" type="varchar" length="4" nullable="false" />
+			<property name="DraftContent" type="binary" length="-1" nullable="false" />
+
+			<complexProperty name="Publication" port="ReportPublication" multiplicity="?" immutable="true">
+				<link port="WorkspaceId" />
+				<link port="ReportId" />
+			</complexProperty>
+		</entity>
+
+		<entity name="ReportPublication" table="Reporting_ReportPublication">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+			</key>
+
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="PublicationVersion" type="int" nullable="false" />
+			<property name="DefinitionDigest" type="binary" length="32" nullable="false" />
+			<property name="DependencyDigest" type="binary" length="32" nullable="false" />
+			<property name="EngineVersion" type="nvarchar" length="64" nullable="false" />
+			<property name="Format" type="varchar" length="4" nullable="false" />
+			<property name="Content" type="binary" length="-1" nullable="false" />
+		</entity>
+
+		<entity name="ReportReceipt" table="Reporting_ReportReceipt">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+				<member name="ActorId" />
+				<member name="OperationId" />
+			</key>
+
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="ActorId" type="nvarchar" length="128" nullable="false" />
+			<property name="OperationId" type="varchar" length="32" nullable="false" />
+			<property name="DraftVersion" type="long" nullable="false" />
+			<property name="DraftDigest" type="binary" length="32" nullable="false" />
+			<property name="ExpectedPublicationVersion" type="int" nullable="false" />
+			<property name="ExpectedDependencyDigest" type="binary" length="32" nullable="true" />
+			<property name="PublicationVersion" type="int" nullable="false" />
+			<property name="DependencyDigest" type="binary" length="32" nullable="false" />
+			<property name="PublishedTime" type="long" nullable="false" />
+		</entity>
+	</container>
+
+	<container name="Reporting.Catalog">
+		<command name="GetManifest" type="text" mutability="none">
+			<parameter name="WorkspaceId" type="varchar" length="32" direction="input" />
+			<parameter name="ReportId" type="nvarchar" length="128" direction="input" />
+			<script driver="SQLite"><![CDATA[
+				SELECT 0 AS "Part", "PublicationVersion", "EngineVersion", "Format", "DefinitionDigest", "DependencyDigest",
+					NULL AS "Kind", NULL AS "DependencyId", NULL AS "DependencyRevision", NULL AS "Digest",
+					NULL AS "Ordinal", NULL AS "Path", NULL AS "PathDigest"
+				FROM "Reporting_ReportPublication"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 1, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", "Digest", NULL, NULL, NULL
+				FROM "Reporting_ReportDependency"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId
+				UNION ALL
+				SELECT 2, NULL, NULL, NULL, NULL, NULL,
+					"Kind", "DependencyId", "DependencyRevision", NULL, "Ordinal", "Path", "PathDigest"
+				FROM "Reporting_ReportDependencyUse"
+				WHERE "WorkspaceId" = @WorkspaceId AND "ReportId" = @ReportId;
+			]]></script>
+		</command>
+	</container>
+</schema>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report version="0.2" name="snapshotView" culture="zh-CN">
+  <title>离线快照</title>
+  <datasets>
+    <dataset name="suppliedRows">
+      <binding><supplied slot="inputRows"/></binding>
+      <fields>
+        <field name="unit" type="string" nullable="false" role="dimension">
+          <label>区域</label>
+        </field>
+        <field name="amount" type="decimal" nullable="false" role="measure" precision="18" scale="2">
+          <label>实际金额</label>
+        </field>
+      </fields>
+    </dataset>
+  </datasets>
+  <sections>
+    <section name="page">
+      <page width="210000" height="297000" marginTop="12000" marginRight="15000"
+            marginBottom="12000" marginLeft="15000"/>
+      <body height="160000">
+        <items>
+          <textBox name="heading">
+            <box x="0" y="0" width="180000" height="10000"/>
+            <value><literal>金额 &lt;含税&gt; &amp; 汇总</literal></value>
+          </textBox>
+          <table name="rows" resultName="suppliedRows" repeatHeader="false">
+            <box x="0" y="12000" width="180000" height="120000"/>
+            <columns>
+              <column field="unit" width="80000"><label>区域</label></column>
+              <column field="amount" width="100000" total="sum"><label>金额</label></column>
+            </columns>
+          </table>
+        </items>
+      </body>
+    </section>
+  </sections>
+</report>

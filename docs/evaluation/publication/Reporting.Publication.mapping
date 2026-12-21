@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- 第 75 至 77 稿的独立读取实验。集合关联用于对照。 -->
+<schema xmlns="http://schemas.zongsoft.com/data">
+	<container name="Reporting">
+		<entity name="Report" table="Reporting_Report">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+			</key>
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="DraftVersion" type="long" nullable="false" />
+			<property name="DraftDigest" type="binary" length="32" nullable="false" />
+			<property name="DraftFormat" type="varchar" length="4" nullable="false" />
+			<property name="DraftContent" type="binary" length="-1" nullable="false" />
+
+			<complexProperty name="Publication" port="ReportPublication" multiplicity="?" immutable="true">
+				<link port="WorkspaceId" />
+				<link port="ReportId" />
+			</complexProperty>
+		</entity>
+
+		<entity name="ReportPublication" table="Reporting_ReportPublication">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+			</key>
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="PublicationVersion" type="int" nullable="false" />
+			<property name="DefinitionDigest" type="binary" length="32" nullable="false" />
+			<property name="DependencyDigest" type="binary" length="32" nullable="false" />
+			<property name="EngineVersion" type="nvarchar" length="64" nullable="false" />
+			<property name="Format" type="varchar" length="4" nullable="false" />
+			<property name="Content" type="binary" length="-1" nullable="false" />
+
+			<complexProperty name="Dependencies" port="ReportDependency" multiplicity="*" immutable="true">
+				<link port="WorkspaceId" />
+				<link port="ReportId" />
+			</complexProperty>
+			<complexProperty name="Uses" port="ReportDependencyUse" multiplicity="*" immutable="true">
+				<link port="WorkspaceId" />
+				<link port="ReportId" />
+			</complexProperty>
+		</entity>
+
+		<entity name="ReportDependency" table="Reporting_ReportDependency">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+				<member name="Kind" />
+				<member name="DependencyId" />
+				<member name="DependencyRevision" />
+			</key>
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="Kind" type="short" nullable="false" />
+			<property name="DependencyId" type="nvarchar" length="256" nullable="false" />
+			<property name="DependencyRevision" type="int" nullable="false" />
+			<property name="Digest" type="binary" length="32" nullable="false" />
+		</entity>
+
+		<entity name="ReportDependencyUse" table="Reporting_ReportDependencyUse">
+			<key>
+				<member name="WorkspaceId" />
+				<member name="ReportId" />
+				<member name="Ordinal" />
+			</key>
+			<property name="WorkspaceId" type="varchar" length="32" nullable="false" />
+			<property name="ReportId" type="nvarchar" length="128" nullable="false" />
+			<property name="Ordinal" type="int" nullable="false" sortable="true" />
+			<property name="Kind" type="short" nullable="false" />
+			<property name="DependencyId" type="nvarchar" length="256" nullable="false" />
+			<property name="DependencyRevision" type="int" nullable="false" />
+			<property name="Path" type="binary" length="-1" nullable="false" />
+			<property name="PathDigest" type="binary" length="32" nullable="false" />
+
+			<complexProperty name="Dependency" port="ReportDependency" multiplicity="!" immutable="true">
+				<link port="WorkspaceId" />
+				<link port="ReportId" />
+				<link port="Kind" />
+				<link port="DependencyId" />
+				<link port="DependencyRevision" />
+			</complexProperty>
+		</entity>
+	</container>
+</schema>

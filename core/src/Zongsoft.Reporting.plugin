@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<plugin name="Zongsoft.Reporting">
+	<manifest>
+		<assemblies>
+			<assembly name="Zongsoft.Reporting" />
+		</assemblies>
+	</manifest>
+
+	<extension path="/Workbench/Modules">
+		<object name="Reporting" value="{static:Zongsoft.Reporting.Module.Current, Zongsoft.Reporting}" />
+	</extension>
+</plugin>

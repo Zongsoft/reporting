@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Data.Sqlite" />
+		<PackageReference Include="Zongsoft.Data.SQLite" />
+		<ProjectReference Include="../src/Zongsoft.Reporting.Storages.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<EmbeddedResource Include="../database/sqlite/002-publication.sql" LogicalName="Publication.sql" />
+		<EmbeddedResource Include="../src/Reporting.Catalog.Reading.mapping" LogicalName="Catalog.Reading.mapping" />
+		<EmbeddedResource Include="../src/Reporting.Catalog.Writing.mapping" LogicalName="Catalog.Writing.mapping" />
+		<EmbeddedResource Include="Catalogs/SqliteTransactionTests.mapping" LogicalName="Transactions.mapping" />
+		<EmbeddedResource Include="../../docs/evaluation/report-studio/regionalDaily.rpt?" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="../../core/test/Definitions/Examples/snapshotView.rpt?" LogicalName="%(Filename)%(Extension)" />
+		<EmbeddedResource Include="../src/Zongsoft.Reporting.Storages.mapping" LogicalName="Reporting.mapping" />
+		<EmbeddedResource Include="../database/mysql/001-data-sources.sql" LogicalName="mysql.sql" />
+		<EmbeddedResource Include="../database/postgres/001-data-sources.sql" LogicalName="postgres.sql" />
+		<EmbeddedResource Include="../database/sqlite/001-data-sources.sql" LogicalName="sqlite.sql" />
+	</ItemGroup>
+</Project>

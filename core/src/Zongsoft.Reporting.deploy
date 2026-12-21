@@ -1,0 +1,3 @@
+artifacts/Zongsoft.Reporting.plugin
+lib/${Framework}/Zongsoft.Reporting.dll
+lib/${Framework}/*/Zongsoft.Reporting.resources.*

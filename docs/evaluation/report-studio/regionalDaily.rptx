@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report version="0.2" name="regionalDaily" culture="zh-CN">
+  <title>区域日报</title>
+  <datasets>
+    <dataset name="actual">
+      <binding>
+        <supplied slot="actualRows" />
+      </binding>
+      <fields>
+        <field name="unit" type="string" nullable="false" role="dimension">
+          <label>区域</label>
+        </field>
+        <field name="amount" type="decimal" nullable="false" role="measure" precision="18" scale="2">
+          <label>实际金额</label>
+        </field>
+      </fields>
+    </dataset>
+    <dataset name="target">
+      <binding>
+        <supplied slot="targetRows" />
+      </binding>
+      <fields>
+        <field name="amount" type="decimal" nullable="false" role="measure" precision="18" scale="2">
+          <label>目标金额</label>
+        </field>
+        <field name="unit" type="string" nullable="false" role="dimension">
+          <label>区域</label>
+        </field>
+      </fields>
+    </dataset>
+  </datasets>
+  <calculations>
+    <calculation name="comparison">
+      <function ref="builtin/compare" revision="1" />
+      <inputs>
+        <input alias="right" resultName="target" />
+        <input alias="left" resultName="actual" />
+      </inputs>
+      <keys>
+        <key field="unit" />
+      </keys>
+      <measures>
+        <measure field="amount" aggregate="sum" />
+      </measures>
+      <fields>
+        <field name="unit" type="string" nullable="false" role="dimension">
+          <label>区域</label>
+        </field>
+        <field name="actualValue" type="decimal" nullable="true" role="measure" precision="20" scale="2">
+          <label>实际</label>
+        </field>
+        <field name="targetValue" type="decimal" nullable="true" role="measure" precision="20" scale="2">
+          <label>目标</label>
+        </field>
+        <field name="variance" type="decimal" nullable="true" role="measure" precision="21" scale="2">
+          <label>预算缺口</label>
+        </field>
+      </fields>
+    </calculation>
+  </calculations>
+  <sections>
+    <section name="page">
+      <page width="210000" height="297000" marginTop="12000" marginRight="15000" marginBottom="12000" marginLeft="15000" />
+      <body height="160000">
+        <items>
+          <textBox name="heading">
+            <box x="0" y="0" width="180000" height="10000" />
+            <value>
+              <literal>区域日报（差额 = 实际 − 目标）</literal>
+            </value>
+          </textBox>
+          <table name="rows" resultName="comparison" repeatHeader="true">
+            <box x="0" y="12000" width="180000" height="120000" />
+            <columns>
+              <column field="unit" width="36000">
+                <label>区域</label>
+              </column>
+              <column field="actualValue" width="48000" total="sum">
+                <label>实际</label>
+              </column>
+              <column field="targetValue" width="48000" total="sum">
+                <label>目标</label>
+              </column>
+              <column field="variance" width="48000">
+                <label>差额</label>
+              </column>
+            </columns>
+          </table>
+        </items>
+      </body>
+    </section>
+  </sections>
+</report>

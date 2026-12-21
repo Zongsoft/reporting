@@ -1,0 +1,22 @@
+<Solution>
+	<Project Path="core/src/Zongsoft.Reporting.csproj" />
+	<Project Path="core/test/Zongsoft.Reporting.Tests.csproj" />
+
+	<Project Path="data/drivers/http/src/Zongsoft.Reporting.Data.Http.csproj" />
+	<Project Path="data/drivers/http/test/Zongsoft.Reporting.Data.Http.Tests.csproj" />
+
+	<Project Path="storages/src/Zongsoft.Reporting.Storages.csproj" />
+	<Project Path="storages/test/Zongsoft.Reporting.Storages.Tests.csproj" />
+	<Project Path="storages/api/src/Zongsoft.Reporting.Storages.Web.csproj" />
+	<Project Path="storages/api/test/Zongsoft.Reporting.Storages.Web.Tests.csproj" />
+
+	<Project Path="rendering/src/Zongsoft.Reporting.Rendering.csproj" />
+	<Project Path="rendering/providers/html/src/Zongsoft.Reporting.Rendering.Html.csproj" />
+	<Project Path="rendering/providers/html/test/Zongsoft.Reporting.Rendering.Html.Tests.csproj" />
+	<Project Path="rendering/exporters/csv/src/Zongsoft.Reporting.Rendering.Csv.csproj" />
+	<Project Path="rendering/exporters/csv/test/Zongsoft.Reporting.Rendering.Csv.Tests.csproj" />
+	<Project Path="rendering/test/Zongsoft.Reporting.Rendering.Tests.csproj" />
+	<Project Path="rendering/api/src/Zongsoft.Reporting.Rendering.Web.csproj" />
+	<Project Path="rendering/api/test/Zongsoft.Reporting.Rendering.Web.Tests.csproj" />
+	<Project Path="rendering/integration/test/Zongsoft.Reporting.Rendering.Integration.Tests.csproj" />
+</Solution>

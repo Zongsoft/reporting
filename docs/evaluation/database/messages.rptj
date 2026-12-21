@@ -1,0 +1,50 @@
+{
+  "version": "0.2",
+  "name": "messages",
+  "title": "按主题查询未过期消息",
+  "culture": "zh-CN",
+  "parameters": [
+    { "name": "filter", "label": "消息主题", "type": "string", "required": true, "nullable": false }
+  ],
+  "sources": [
+    { "name": "broker", "driver": "Database", "ref": "catalog/messages" }
+  ],
+  "datasets": [
+    {
+      "name": "items",
+      "binding": {
+        "query": {
+          "sourceName": "broker",
+          "request": { "command": { "name": "Reporting.Messages.ListByTopic", "resultIndex": 0 } },
+          "arguments": [{ "name": "topic", "parameterName": "filter" }]
+        }
+      },
+      "fields": [
+        { "name": "identifier", "label": "消息标识", "type": "string", "nullable": false, "role": "dimension" },
+        { "name": "topic", "label": "消息主题", "type": "string", "nullable": false, "role": "dimension" }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "main",
+      "page": {
+        "width": 210000, "height": 297000, "marginTop": 12000, "marginRight": 15000,
+        "marginBottom": 12000, "marginLeft": 15000
+      },
+      "body": {
+        "height": 160000,
+        "items": [
+          { "table": {
+            "name": "rows", "box": { "x": 0, "y": 0, "width": 180000, "height": 150000 },
+            "resultName": "items", "repeatHeader": true,
+            "columns": [
+              { "field": "identifier", "label": "消息标识", "width": 100000 },
+              { "field": "topic", "label": "消息主题", "width": 80000 }
+            ]
+          } }
+        ]
+      }
+    }
+  ]
+}

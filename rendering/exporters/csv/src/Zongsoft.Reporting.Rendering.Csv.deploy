@@ -1,0 +1,3 @@
+artifacts/Zongsoft.Reporting.Rendering.Csv.plugin
+lib/${Framework}/Zongsoft.Reporting.Rendering.Csv.dll
+lib/${Framework}/*/Zongsoft.Reporting.Rendering.Csv.resources.*

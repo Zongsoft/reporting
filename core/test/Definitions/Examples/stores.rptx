@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report version="0.2" name="stores" culture="zh-CN">
+  <title>门店日报</title>
+  <parameters>
+    <parameter name="day" type="date" required="false" nullable="false">
+      <label>统计日</label>
+      <defaultValue><literal>2026-12-16</literal></defaultValue>
+    </parameter>
+  </parameters>
+  <datasets>
+    <dataset name="sales">
+      <binding>
+        <shared ref="catalog/store-sales" revision="3">
+          <arguments><argument name="date" parameterName="day"/></arguments>
+        </shared>
+      </binding>
+      <fields>
+        <field name="store" type="string" nullable="false" role="dimension">
+          <label>门店</label>
+        </field>
+        <field name="amount" type="decimal" nullable="false" role="measure" precision="18" scale="2">
+          <label>实收金额</label>
+        </field>
+      </fields>
+    </dataset>
+  </datasets>
+  <reportHeader height="15000">
+    <items>
+      <textBox name="heading">
+        <box x="0" y="0" width="180000" height="12000"/>
+        <style fontSize="6000" align="center"/>
+        <value><literal>门店日报</literal></value>
+      </textBox>
+    </items>
+  </reportHeader>
+  <sections>
+    <section name="main">
+      <page width="210000" height="297000" marginTop="12000" marginRight="15000"
+            marginBottom="12000" marginLeft="15000"/>
+      <pageHeader height="9000">
+        <items>
+          <textBox name="runningTitle">
+            <box x="0" y="0" width="180000" height="8000"/>
+            <value><literal>门店实收明细</literal></value>
+          </textBox>
+        </items>
+      </pageHeader>
+      <body height="160000">
+        <items>
+          <table name="rows" resultName="sales" repeatHeader="true">
+            <box x="0" y="0" width="180000" height="150000"/>
+            <columns>
+              <column field="store" width="80000"><label>门店</label></column>
+              <column field="amount" width="100000">
+                <label>实收金额</label>
+                <style align="right"><format><literal>N2</literal></format></style>
+              </column>
+            </columns>
+          </table>
+        </items>
+      </body>
+      <pageFooter height="9000">
+        <items>
+          <textBox name="pageNumber">
+            <box x="0" y="0" width="180000" height="8000"/>
+            <style align="right"/>
+            <value><formula language="fx-v1">Concat(Globals.PageNumber, " / ", Globals.TotalPages)</formula></value>
+          </textBox>
+        </items>
+      </pageFooter>
+    </section>
+  </sections>
+  <reportFooter height="12000">
+    <items>
+      <card name="grandTotal" resultName="sales" field="amount" aggregate="sum">
+        <box x="0" y="0" width="180000" height="10000"/>
+        <label>实收合计</label>
+      </card>
+    </items>
+  </reportFooter>
+  <extensions>
+    <extension namespace="urn:example:authoring" name="accent" revision="1" required="false">A&amp;B &lt;预览&gt;</extension>
+  </extensions>
+</report>

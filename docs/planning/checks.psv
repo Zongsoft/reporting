@@ -1,2 +1,40 @@
 日期|验证范围|结果|复核命令
 2026-12-21|F03 · 目录事务与候选包|隔离工作区内 Core 8.8.0、Data 8.3.0 和 SQLite 4.2.0 的 SHA-256 与候选包一致。.NET 11 Release 全部 631 项测试通过，覆盖环境事务拒绝、提交前后取消、写入与回滚双重故障只报告一次。|pwsh -File ./build/pack-framework.ps1 && dotnet test Zongsoft.Reporting.slnx -c Release --no-restore -m:2
+2026-12-18|F02 · 单稿目录与事务|真实 SQLite 文件的 17 项测试连续 3 轮通过。双格式草稿竞争只有一次保存成功，审计抛错与零行写入均回滚。新连接核实六张表，原发布稿仍可打开。覆盖同号重放、异参拒绝、作用域、损坏检测及提交前后取消。|dotnet test storages/test -c Release --no-build --filter FullyQualifiedName~ReportRepositoryTests
+2026-12-18|F02 · 领域契约与身份|公共库 495 项通过，其中目录和领域仓储契约 29 项。验证主体标识无损编码、工作区和版本隔离、策略引用、订阅开关与输出租约复核。|dotnet test core/test -c Release --no-build
+2026-12-18|F02 · 存储包|Release 打包成功。核对部署清单、两份目录映射与四份分方言 SQL 的包内路径，逐项对照源文件 SHA256 一致。|dotnet pack storages/src -c Release --no-build --no-restore --output ./obj/f02-pack
+2026-12-18|F02 · 集成回归|严格 Release 构建零警告、零错误。9 个测试程序集共 630 项通过，无跳过。IDE0049、8 项场景检查与 4 项计划检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release --no-build
+2026-12-18|PB01 · 单稿发布与意图|21 项通过。覆盖双格式区域日报、条件保存与并发发布、批准缺失与依赖漂移、原意图重放与冲突、跨主体访问、旧稿失效、取消和回执容量。|dotnet test core/test -c Release --filter FullyQualifiedName~Catalogs
+2026-12-18|PB01 · 集成回归|9 个测试程序集共 601 项通过，严格 Release 构建零警告、零错误。IDE0049、8 项场景检查和 4 项计划检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|F03 · 已有的并行验证|同源 Core 8.7.1-reporting.2 与 Data 8.2.1-reporting.1 已核对依赖。8 项真实 SQLite 事务测试通过，覆盖提交与回滚、严格命令绑定、文件锁竞争及 WAL 在线备份恢复。尚未验收发布事务。|dotnet test storages/test -c Release --filter SqliteTransactionTests
+2026-12-18|RD02 · 四区 1 页|SHA-256 核对通过。HTML 0D37807A01DB854269574D0B55D6E1CE314628DB1A92EBD2E29731AB3AE0BB04，CSV 257BDA9D9C994D792D7CEB0A25E18DE24C5BAC529F877F070E167DCC6FCCCF6A。|dotnet test rendering/integration/test -c Release
+2026-12-18|RD02 · 零行 1 页|SHA-256 核对通过。HTML DE4D123374FA921BBC903A9598A7D1ABCCBFB451AF9BBEA363050FC187AB74E2，CSV 3F40CC2BD17C7132B1CE9AC56970E23534A20835AC10080CC83E3B9EA0EA2BE2。|dotnet test rendering/integration/test -c Release
+2026-12-18|阶段 06 · 集成回归|9 个测试程序集共 572 项通过，严格 Release 构建零警告，IDE0049、8 项场景检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|RD01 · 输出与消费|HTML 5 项、CSV 10 项、分派与完整性 17 项通过。核实编码、转义、空值与空字符串、取消、未读完拒绝、目标流仍打开及租约复查。|dotnet test Zongsoft.Reporting.slnx -c Release --filter (("HtmlProviderTests","CsvExporterTests","ReportRendererTests","OutputConsumptionTests") -join [char]124)
+2026-12-18|扩展项目边界|HTTP 35 项在独立测试工程中全通过。三个扩展分别配套 test、解决方案，扩展只引用公共库，跨模块验收单列集成测试工程。|dotnet test data/drivers/http/test -c Release
+2026-12-18|LY02 · 分页坐标|19 项布局测试通过。验证固定字格下的页数和坐标、多行明细、续页表头、跨节、超高行、临界高度无空白尾页，以及零分片按清单提供空结构。|dotnet test rendering/test -c Release --filter ReportLayoutTests
+2026-12-18|LY01 · 五个版面区域|19 项布局测试通过。覆盖零行无分片、单页、多页、字素换行、合计与空值、显隐和页码、重复读取与预算。|dotnet test rendering/test -c Release --filter ReportLayoutTests
+2026-12-18|EX02 · 属性求值|双文件往返后，按同一份真实执行结果验证显示 1.234,50、列格式 N2 与 N0、页码 2 / 3。过大精度与超限聚合拒绝，重复试算结果一致。|dotnet test core/test -c Release --filter ReportExpressionTests
+2026-12-18|阶段 04 · 集成回归|528 项通过，Release 严格构建零警告，IDE0049 和 8 项场景检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|EX01 · 解析与绑定|71 项表达式检查通过，含 49 项解析测试。双文件定位到具体属性与字符，编译失败时来源打开次数为零。|dotnet test core/test -c Release --filter ReportExpression
+2026-12-18|C04 · 区域日报|8 项通过。两格式与两种存储覆盖重复键、两侧为空、缺侧、分组上限、中断及结果重读。|dotnet test storages/test -c Release --filter RegionalDailyTests
+2026-12-18|阶段 03 · 集成回归|506 项通过，包含并行开发的表达式语法与文件契约测试。严格 Release 构建零警告，IDE0049、8 项场景检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|CA02 · 计算完整性|10 项通过。核实同槽一次打开、不同角色正反差额、800 字节拆批、输入读取与关闭双错、吞错和重复读取、取消后关闭、预检无候选。|dotnet test core/test -c Release --filter (("CalculationFunctionTests","FailedInputNeverSeals","RejectedSecondEnumeration","CancellationWhileReplayingInput","RejectsImpossibleCalculationLimits") -join [char]124)
+2026-12-18|CA01 · 签名与工厂|15 项签名检查和独立实例验证通过。同一工厂生成两份累计状态，未知修订不命中，结束归还预算。|dotnet test core/test -c Release --filter (("CalculationBindingTests","ExactRevisionCreatesIsolatedInstances") -join [char]124)
+2026-12-18|DS05 · HTTP 分页|补充空页终点和请求额度后 35 项通过。受控传输逐次最多读取 3 字节，两页 50＋1 行无重漏。重复游标、版本漂移、截断和尾随数据均失败，不重试已交付页。|dotnet test data/drivers/http/test -c Release --filter HttpQueryDriverTests
+2026-12-18|阶段 02 · 集成回归|全量 432 项通过，包含并行开发的计算用例。Release 严格构建无警告，IDE0049 和 8 项场景检查通过。|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|DS04 · 命令与服务|21 项通过。10 项命令用例读取受信 .mapping 并使用 SQLite，11 项服务用例在受控内存数据上验证授权、过滤和取消。|dotnet test core/test -c Release --filter (("DatabaseQueryDriverTests","ServiceQueryDriverTests") -join [char]124)
+2026-12-18|DS03 · 查询执行|11 项通过。两种存储复验同一个查询上下文、剩余行数和二次授权。8 个预检失败场景均无候选、无打开。|dotnet test core/test -c Release --filter (("RebindsLocalApprovals","QueryPreflightFailure","RevocationBetweenValidation") -join [char]124)
+2026-12-18|DS02 · 共享数据集|25 项通过。验证不可变声明、四类输入隔离、规则实例、共享修订、目标参数顺序及结构漂移。|dotnet test core/test -c Release --filter SharedDataset
+2026-12-18|DS01 · 投影与终结|28 项通过。覆盖同步与异步、临界批次、单行过大、投影出错、提前退出、计数与释放。|dotnet test core/test -c Release --filter (("DatasetRowReaderTests","DatasetExecutorTests") -join [char]124)
+2026-12-18|阶段 01 · Release|阶段代码 311 项全部通过，构建 0 警告。包含核心 284、存储 23、渲染 2、两个 Web 插件各 1。并行编写的阶段 02 共享数据集文件未计入此次构建。|dotnet test Zongsoft.Reporting.slnx -c Release --no-build
+2026-12-18|阶段 01 · 规范|IDE0049 只读检查通过。|dotnet format style Zongsoft.Reporting.slnx --no-restore --verify-no-changes --diagnostics IDE0049
+2026-12-18|阶段 01 · 场景回归|8 项通过，未作为产品用例重复计数。|node --test docs/evaluation/report-contract.test.mjs
+2026-12-18|CP02 · 计划与绑定|36 项通过。双格式能按模型路径定位，非法声明无计划。验证同一批准的独立参数映射和列位置。|dotnet test core/test -c Release --filter (("ReportCompilerTests","CalculationBindingTests","QueryBinderTests") -join [char]124)
+2026-12-18|CP01 · 固定依赖|本组 4 项通过。两组 SHA256 规范向量一致，交换本地使用关系会改变摘要，错误修订不会回退。|dotnet test core/test -c Release --filter CompilerDependencyTests
+2026-12-18|CP01 · 查询目录|上述 8 项中的 4 项覆盖查询选择、重名、请求与私有映射漂移。|dotnet test core/test -c Release --filter QueryCatalogTests
+2026-12-18|解决方案 · Release|273 项通过，0 项失败，构建无警告|dotnet test Zongsoft.Reporting.slnx -c Release
+2026-12-18|SQLite 发布与运行试验|使用本地配套程序集验证了单稿发布、并发构建和运行抢占。12 组取消与提交竞争均只有一个终态。该次试验使用的旧包存在事务接口差异，后续开发包核验见 F03。|./docs/evaluation/repository/verify.ps1 -Runs -RunFramework ../framework
+2026-12-18|报表与权限场景试验|8 项通过，独立试验不计入产品完成数|node --test docs/evaluation/report-contract.test.mjs
+2026-12-18|开发计划与文档整理|保留原有 127 个任务编号，补充 33 个可验收任务。4 项一致性检查通过，离线浏览器已验证任务跳转、筛选与导出。|node --test docs/planning/plan.test.mjs
+2026-12-18|文件快照与执行|真实 JSON 和 XML 均能供数、写入分片并读回两行，输出器为测试实现|dotnet test storages/test -c Release --filter FullyQualifiedName~Snapshots

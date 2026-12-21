@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>区域日报 · Zongsoft.Reporting</title>
+<style>
+:root{color-scheme:light;--ink:#172a39;--blue:#16599b;--line:#d7e1e4;--sub:#4b6371;--teal:#106b5f}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:var(--ink);font:16px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:26px 34px 40px}nav,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{color:var(--sub);font-size:14px;padding-bottom:15px;border-bottom:1px solid var(--line)}nav strong{letter-spacing:.12em;color:var(--blue)}a{color:var(--blue);text-underline-offset:4px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;margin:23px 0 8px}p{margin:0}h2{margin:0;font-size:19px}h3{margin:0 0 6px;font-size:17px}
+button{font:inherit;font-weight:600;color:var(--sub);background:#fff;cursor:pointer;border:1px solid var(--line);padding:8px 16px;border-radius:7px;transition:background .15s}
+button:hover{background:#edf4fa}button:focus-visible{outline:3px solid #df8f37;outline-offset:3px}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.lede,.muted,footer{color:var(--sub)}.lede{font-size:17px}.controls{display:flex;gap:6px;flex-wrap:wrap}
+.sheet{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:21px 0 15px}
+.top{padding:15px 22px;border-bottom:1px solid var(--line)}.top{background:#edf4f9;color:var(--blue);overflow-wrap:anywhere}.top span{font-size:14px;color:var(--sub)}.engines{margin:20px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 0}.pair p{color:var(--sub);font-size:15px;overflow-wrap:anywhere}.pair code{color:var(--blue);font-weight:700}
+.legend{font-size:13px;color:var(--teal);background:#e7f4f0;padding:3px 10px;border-radius:5px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:20px 22px 12px}
+.box{border-radius:9px;border:1px solid var(--line);padding:11px 15px;overflow-wrap:anywhere;position:relative}
+.box.on{border-color:var(--blue);box-shadow:inset 0 3px var(--blue);background:#f7fbff}
+.box strong{display:block;font-size:15px;color:var(--sub);margin-bottom:6px}.box.on strong{color:var(--blue)}
+code,pre,.mono{font-family:Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.box code{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.box small{display:block;font-size:13px;color:var(--sub);margin:7px 0 2px}.box.on strong:before{content:"✓ ";font-size:14px}
+.note{padding:2px 22px 17px;color:var(--sub);font-size:14px}
+.detail{border-top:1px solid var(--line);padding:19px 22px 22px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center}
+.intro{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:8px}
+pre{background:#132b3c;color:#f2f8fd;border-radius:9px;white-space:pre-wrap;font-size:15px;line-height:1.52;padding:18px;margin:0;min-height:155px}
+#why{margin:5px 0 10px;font-size:15px}.stage{margin-top:21px}.stage .controls{margin-top:10px}.stage button{font-size:15px;flex:1;min-width:130px}
+.ref{font-size:14px;line-height:1.5;color:var(--teal);font-weight:600;overflow-wrap:anywhere}
+.loader{padding:17px 22px;background:#e8f2ef;border:1px solid #cce0db;border-radius:10px;display:grid;grid-template-columns:1.3fr 1fr;gap:25px;align-items:center}
+.loader p{color:#2a534e;font-size:14px}.bar{display:flex;gap:4px;margin:4px 0 7px;font-size:14px}.bar span{display:block;background:#226e63;border-radius:4px;color:white;padding:5px 0;text-align:center}.bar span:first-child{background:#2e6394}.bar span:last-child{background:#418273}
+footer{margin-top:18px;font-size:14px}footer a{margin-right:12px}
+@media(max-width:930px) and (min-width:641px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){main{padding:16px}.map,.detail,.loader,.pair{grid-template-columns:1fr;gap:10px;padding:15px}.pair{padding:0}.top h2{font-size:15px}.box{padding:12px}.box code{font-size:15px}.top{padding:13px 15px}.note{padding:0 15px 13px}.stage button{min-width:0;flex:1 1 42%;padding:8px}pre{font-size:14px;min-height:0}.loader{gap:13px}nav{gap:8px}nav a{font-size:13px}}
+@media print{body{background:white}main{padding:5px}button[aria-pressed=false]{display:none}pre{color:#17344b;background:#edf3f5}.sheet,.loader{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>REPORTING　/　工程结构 13</strong><span>区域日报 · 目标与实际</span><a href="../planning/10-工程目录与程序集规划.md">查阅完整接口清单 ↗</a></nav>
+<div class="row"><h1>一个 Zongsoft.Reporting.dll，多个命名空间</h1><span class="legend">拟议的命名空间和调用示例 · .NET 11</span></div>
+<p class="lede">从保存定义到订阅投递，查看区域日报在每一步用到的公共类型和可选插件。</p>
+<section class="stage">
+<h2>区域日报的五个步骤分别需要哪些公共类型？</h2>
+<div class="controls" role="group" aria-label="选择日报操作" id="stages">
+<button aria-pressed="true">01　保存定义</button><button aria-pressed="false">02　取数与计算</button><button aria-pressed="false">03　生成 PDF</button><button aria-pressed="false">04　导出明细</button><button aria-pressed="false">05　订阅投递</button>
+</div></section>
+<section class="sheet" aria-label="内核中的命名空间">
+<div class="top"><h2><code>core/src/Zongsoft.Reporting.csproj</code>　→　<code>Zongsoft.Reporting.dll</code></h2><span>根命名空间 <code>Zongsoft.Reporting</code>　·　拟议入口 <code>Module</code></span></div>
+<div class="map">
+<article class="box"><strong>报表定义</strong><code>Zongsoft.Reporting.<wbr>Definitions</code><small>DatasetDefinition</small></article>
+<article class="box"><strong>公式与函数</strong><code>Zongsoft.Reporting.<wbr>Expressions</code><small>BuiltinField</small></article>
+<article class="box"><strong>数据与执行</strong><code>Zongsoft.Reporting.<wbr>Data</code><small>ResultSchema、RecordBatch</small></article>
+<article class="box"><strong>身份与授权</strong><code>Zongsoft.Reporting.<wbr>Security</code><small>AuthorizationService</small></article>
+<article class="box"><strong>运行与快照</strong><code>Zongsoft.Reporting.<wbr>Runtime</code><small>SnapshotManifest、SnapshotResult</small></article>
+<article class="box"><strong>渲染契约</strong><code>Zongsoft.Reporting.<wbr>Rendering</code><small>RenderRequest、RenderInput</small></article>
+<article class="box"><strong>目录与发布</strong><code>Zongsoft.Reporting.<wbr>Catalogs</code><small>ReportPublisher、IReportRepository</small></article>
+<article class="box"><strong>订阅与投递</strong><code>Zongsoft.Reporting.<wbr>Subscriptions</code><small>SubscriptionService、InboxChannel</small></article>
+</div>
+<p class="note">蓝色标出本步骤使用的内核类型。蓝图中的调用代码用于解释职责，完整服务仍待实现。</p>
+<div class="detail" aria-live="polite">
+<div><div id="label" class="intro"></div><h3 id="headline"></h3><p id="why"></p><p class="ref" id="refs"></p></div>
+<div><div class="intro">C# 流程示意 · 省略待实现的业务步骤</div><pre id="code"></pre></div>
+</div>
+</section>
+<section class="engines">
+<h2>哪些能力按需装配？</h2>
+<div class="pair"><p><code>Zongsoft.Reporting.<wbr>Storages</code> 通过专用访问器保存目录、草稿、当前发布稿和运行状态。实际取数由来源插件负责。按计划投递时，由公共库的 Subscriptions 管理收件人与回执。</p>
+<p><code>Zongsoft.Reporting.<wbr>Rendering</code> 负责组件布局和物理分页。公共库的 <b>ReportRenderer</b> 分派输出。只导出明细时可以省去排版插件，Web 接口由各自模块的 <code>Storages.Web</code> 和 <code>Rendering.Web</code> 提供。</p></div>
+
+</section>
+<section class="loader">
+<div><h3>为什么要验证完整取数？</h3><p>框架 Zongsoft.Reporting 8.0.0 默认加载器只请求第 1 页。对遵循分页的 45 行样本，取一页会漏掉 25 行。正式快照需要确认全部批次已完成。</p></div>
+<div><div class="bar" aria-label="第一批20行，第二批20行，第三批5行"><span style="flex:20">20 行</span><span style="flex:20">20 行</span><span style="flex:5">5</span></div><p>默认页 20 行　/　完整读取 45 行</p></div>
+</section>
+<footer class="row"><span>using 只影响类型名称的解析。程序集引用由项目指定，插件由宿主装配。</span><span><a href="../design/07-报表服务器架构与扩展契约.md">运行契约</a><a href="report-studio/regionalDaily.rptj">JSON</a><a href="report-studio/regionalDaily.rptx">XML</a></span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const stages=[
+ ['管理端 · 保存或编辑','读取定义时可以只引用 Zongsoft.Reporting.dll','actual 引用 orders，结果列包含 unit 和 amount。管理端用两个命名空间描述这份定义，保存时校验列名和公式引用，不必连接 MySQL。','DatasetDefinition 与 ResultSchema 来自同一个程序集。','using Zongsoft.Reporting.Data;\nusing Zongsoft.Reporting.Definitions;\n\n// request 与 schema 来自已读入的定义\nvar query = new DatasetBinding.Query(\n    "orders", request, [new("day", "day")]);\nvar actual = new DatasetDefinition(\n    "actual", query, schema);',[0,1,2,3,6]],
+ ['执行端 · 已授权查询','两个来源分别查询，再按区域汇总','执行端对两个查询分别应用数据范围。MySQL 返回实际金额，Web API 返回目标金额。报表级函数比较两批结果，完成后提交快照。','DatasetExecutor 与结果结构同属公共库，独立来源驱动负责查询。','// 分别执行两个已授权的单源查询\nvar actual = await LoadAsync(orders, ct);\nvar target = await LoadAsync(targets, ct);\nvar result = Compare(actual, target);\nawait CommitSnapshotAsync(result, ct);',[0,2,3,4]],
+ ['渲染端 · 固定版面','用同一份快照生成 PDF 和 HTML','渲染端接收本次运行固定的布局输入、资源和获准快照，计算表达式、测量、分页，再输出 PDF。HTML 预览也可以复用这份快照。','分派前和写完后复核当前租约，宿主按有效租约登记临时产物。','using Zongsoft.Reporting.Rendering;\n\nvar input = new RenderInput(\n    snapshot, leaseId, getCurrentLeaseAsync,\n    readAuthorizedResult);\nawait ReportRenderer.RenderAsync(\n    request, input, pdf, temporary, layout, ct);',[0,1,4,5]],
+ ['导出端 · 数据行','明细导出可以跳过页面布局','记录输出适配器在分派后读取快照中获准的 comparison 列。XLSX 明细保留金额类型，CSV 逐行编码。要求复原页面布局的工作簿另行处理。','输出扩展只读取已授权的数据，无需重新连接业务库。','using Zongsoft.Reporting.Data;\nusing Zongsoft.Reporting.Rendering;\n\nawait foreach (RecordBatch batch in\n    input.ReadResultAsync("comparison", ct))\n    await exporter.WriteAsync(batch, output, ct);',[2,3,4,5]],
+ ['订阅端 · 计划与回执','每天八点向区域负责人发送日报','触发时重读订阅并复核权限，按订阅人范围运行。邮件通道投递下载链接，用户领取时再验权。','Subscriptions 保存订阅，Subscriptions.Channels 规定投递方式。快照已提交是事件，不能据此直接向用户发送文件。','// 订阅报表，触发时核实当前发布稿\nvar subscription = await LoadSubscriptionAsync(key, ct);\nvar request = await AuthorizeAsync(subscription, ct);\nvar output = await RunAsync(request, ct);\nawait DeliverOnceAsync(subscription, output, ct);',[3,4,5,6,7]]
+];
+function draw(stage){
+ const s=stages[stage];
+ const names=[];
+ document.querySelectorAll('.box').forEach((el,i)=>{
+  const active=s[5].includes(i);
+  el.classList.toggle('on',active);
+  if(active)names.push(el.querySelector('code').textContent);
+ });
+ get('label').textContent=s[0];
+ get('label').setAttribute('aria-label',s[0]+'，重点命名空间有'+names.join('、'));
+ ['headline','why','refs','code'].forEach((id,i)=>get(id).textContent=s[i+1]);
+ Array.from(get('stages').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(stage===i)));
+}
+Array.from(get('stages').children).forEach((el,i)=>el.onclick=()=>draw(i));
+draw(0);
+</script>
+</body>
+</html>

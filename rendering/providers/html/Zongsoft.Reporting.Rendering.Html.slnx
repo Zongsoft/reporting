@@ -1,0 +1,4 @@
+<Solution>
+	<Project Path="src/Zongsoft.Reporting.Rendering.Html.csproj" />
+	<Project Path="test/Zongsoft.Reporting.Rendering.Html.Tests.csproj" />
+</Solution>

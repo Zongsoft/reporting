@@ -1,0 +1,21 @@
+{
+  "name": "dailyTargets",
+  "title": "门店每日目标",
+  "parameters": [
+    { "name": "day", "type": "date", "nullable": false, "canOmit": false }
+  ],
+  "query": {
+    "source": "catalog/sales",
+    "driver": "http",
+    "request": { "command": { "name": "Sales.Targets.Daily", "resultIndex": 0 } },
+    "arguments": [
+      { "name": "region", "host": "salesRegion" },
+      { "name": "date", "parameterName": "day" },
+      { "name": "channel", "omit": true }
+    ]
+  },
+  "fields": [
+    { "name": "storeId", "label": "门店编号", "type": "int64", "nullable": false, "role": "dimension" },
+    { "name": "target", "label": "目标金额", "type": "decimal", "nullable": false, "precision": 18, "scale": 2, "role": "measure" }
+  ]
+}

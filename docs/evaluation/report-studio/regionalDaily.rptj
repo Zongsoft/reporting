@@ -1,0 +1,195 @@
+{
+  "version": "0.2",
+  "name": "regionalDaily",
+  "culture": "zh-CN",
+  "title": "区域日报",
+  "datasets": [
+    {
+      "name": "actual",
+      "binding": {
+        "supplied": {
+          "slot": "actualRows"
+        }
+      },
+      "fields": [
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": false,
+          "role": "dimension",
+          "label": "区域"
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false,
+          "role": "measure",
+          "precision": 18,
+          "scale": 2,
+          "label": "实际金额"
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "binding": {
+        "supplied": {
+          "slot": "targetRows"
+        }
+      },
+      "fields": [
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false,
+          "role": "measure",
+          "precision": 18,
+          "scale": 2,
+          "label": "目标金额"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": false,
+          "role": "dimension",
+          "label": "区域"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "name": "comparison",
+      "function": {
+        "ref": "builtin/compare",
+        "revision": 1
+      },
+      "inputs": [
+        {
+          "alias": "right",
+          "resultName": "target"
+        },
+        {
+          "alias": "left",
+          "resultName": "actual"
+        }
+      ],
+      "keys": [
+        {
+          "field": "unit"
+        }
+      ],
+      "measures": [
+        {
+          "field": "amount",
+          "aggregate": "sum"
+        }
+      ],
+      "fields": [
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": false,
+          "role": "dimension",
+          "label": "区域"
+        },
+        {
+          "name": "actualValue",
+          "type": "decimal",
+          "nullable": true,
+          "role": "measure",
+          "precision": 20,
+          "scale": 2,
+          "label": "实际"
+        },
+        {
+          "name": "targetValue",
+          "type": "decimal",
+          "nullable": true,
+          "role": "measure",
+          "precision": 20,
+          "scale": 2,
+          "label": "目标"
+        },
+        {
+          "name": "variance",
+          "type": "decimal",
+          "nullable": true,
+          "role": "measure",
+          "precision": 21,
+          "scale": 2,
+          "label": "预算缺口"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "page",
+      "page": {
+        "width": 210000,
+        "height": 297000,
+        "marginTop": 12000,
+        "marginRight": 15000,
+        "marginBottom": 12000,
+        "marginLeft": 15000
+      },
+      "body": {
+        "height": 160000,
+        "items": [
+          {
+            "textBox": {
+              "name": "heading",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "width": 180000,
+                "height": 10000
+              },
+              "value": {
+                "literal": "区域日报（差额 = 实际 − 目标）"
+              }
+            }
+          },
+          {
+            "table": {
+              "name": "rows",
+              "resultName": "comparison",
+              "repeatHeader": true,
+              "box": {
+                "x": 0,
+                "y": 12000,
+                "width": 180000,
+                "height": 120000
+              },
+              "columns": [
+                {
+                  "field": "unit",
+                  "width": 36000,
+                  "label": "区域"
+                },
+                {
+                  "field": "actualValue",
+                  "width": 48000,
+                  "total": "sum",
+                  "label": "实际"
+                },
+                {
+                  "field": "targetValue",
+                  "width": 48000,
+                  "total": "sum",
+                  "label": "目标"
+                },
+                {
+                  "field": "variance",
+                  "width": 48000,
+                  "label": "差额"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

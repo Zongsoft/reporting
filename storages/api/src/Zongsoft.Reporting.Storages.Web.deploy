@@ -1,0 +1,3 @@
+artifacts/Zongsoft.Reporting.Storages.Web.plugin
+lib/${Framework}/Zongsoft.Reporting.Storages.Web.dll
+lib/${Framework}/*/Zongsoft.Reporting.Storages.Web.resources.*
