@@ -1,11 +1,15 @@
 ---
 name: zongsoft-reporting-maintenance
-description: 维护 Reporting 的目录写入事务、SQLite 依赖与回归测试，排查提交结果不确定、取消或回滚异常。
+description: 维护 Zongsoft.Reporting 的模块契约、目录事务与 SQLite 依赖，选择回归测试并检查取消、回滚和提交结果不确定的情况。
 ---
 
-# 目录事务
+# Reporting 维护指南
 
-先读 [开发约定](AGENTS.md) 和 [构建与测试](README.zh-Hans.md#构建与测试)。从 [ReportRepository](storages/src/Catalogs/ReportRepository.cs) 追踪写入、审计和终结，按以下边界检查。
+先读[协作约定](AGENTS.md)。从受影响的入口追踪调用方和回归测试，核对报表定义、数据、渲染、存储和导出之间的契约。使用独立的测试数据和工作目录，保护现有实例与备份。交付时分别说明已验证的行为、未运行的检查及原因。
+
+## 目录事务
+
+参照[构建与测试](README.zh-Hans.md#构建与测试)，从 [ReportRepository](storages/src/Catalogs/ReportRepository.cs) 追踪写入、审计和终结。
 
 - 读写前拒绝环境事务。写入结果在根事务和唯一参与者均确认提交后才可返回。清理与通知故障单独记录。
 - 在终结请求被接受前，失败可调用 `RollbackAsync(error)`。回滚失败已包含业务异常，避免再次聚合。终结开始后依据 `Context.Completion` 判断，不能根据取消令牌推断已回滚。
