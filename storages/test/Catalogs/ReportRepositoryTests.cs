@@ -77,13 +77,13 @@ public sealed partial class ReportRepositoryTests : IAsyncLifetime
 
 			foreach(var entity in mapping.Entities)
 			{
-				if(Mapping.Entities.TryAdd(entity))
+				if(Mapping.Default.Entities.TryAdd(entity))
 					_entities.Add(entity.QualifiedName);
 			}
 
 			foreach(var item in mapping.Commands)
 			{
-				if(Mapping.Commands.TryAdd(item))
+				if(Mapping.Default.Commands.TryAdd(item))
 					_commands.Add(item.QualifiedName);
 			}
 		}
@@ -92,10 +92,10 @@ public sealed partial class ReportRepositoryTests : IAsyncLifetime
 	public ValueTask DisposeAsync()
 	{
 		foreach(var name in _commands)
-			Mapping.Commands.Remove(name);
+			Mapping.Default.Commands.Remove(name);
 
 		foreach(var name in _entities)
-			Mapping.Entities.Remove(name);
+			Mapping.Default.Entities.Remove(name);
 
 		if(_driver)
 			DataEnvironment.Drivers.Remove(SQLiteDriver.Instance);
@@ -179,11 +179,11 @@ public sealed partial class ReportRepositoryTests : IAsyncLifetime
 		DefaultTimeout = 5,
 	}.ToString());
 
-	private DataAccess CreateAccess()
+	private DataAccessor CreateAccess()
 	{
 		const string NAME = "Reporting";
 		var settings = SQLiteConnectionSettingsDriver.Instance.GetSettings(NAME, $"DataSource={this.FilePath};Mode=ReadWrite;Pooling=false;ForeignKeys=true");
-		return DataAccessProvider.Instance.Create(NAME, new DataAccessOptions([settings]));
+		return DataAccessorProvider.Instance.Create(NAME, new DataAccessOptions([settings]));
 	}
 
 	private static ReportPublisher Publisher(IReportRepository repository) =>

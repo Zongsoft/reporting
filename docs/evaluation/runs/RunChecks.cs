@@ -46,7 +46,7 @@ const string NAME = "RunReview";
 var dialect = args.Length == 0 ? "sqlite" : args.Single();
 var file = Path.Combine(Path.GetTempPath(), $"runs-{Guid.NewGuid():N}.db");
 var loader = new MetadataFileLoader(ROOT);
-Mapping.Loaders.Add(loader);
+var mapping = new Mapping.LoaderCollection(loader).GetMapping();
 
 try
 {
@@ -97,14 +97,12 @@ try
 		settings = Zongsoft.Data.PostgreSql.Configuration.PostgreSqlConnectionSettingsDriver.Instance.GetSettings(NAME, source);
 	}
 
-	var access = DataAccessProvider.Instance.GetAccessor(NAME, new DataAccessOptions([settings]));
+	var access = DataAccessorProvider.Instance.GetAccessor(NAME, new DataAccessOptions([settings], mapping: mapping));
 	await using var owner = (IAsyncDisposable)access;
 	await VerifyAsync(new Store(access, Guid.NewGuid().ToString("N")));
 }
 finally
 {
-	Mapping.Loaders.Remove(loader);
-
 	if(dialect == "sqlite")
 		File.Delete(file);
 }
@@ -344,7 +342,7 @@ internal sealed class Candidate
 }
 #endregion
 
-internal sealed class Store(IDataAccess data, string workspace, long? testTime = null)
+internal sealed class Store(IDataAccessor data, string workspace, long? testTime = null)
 {
 	#region 常量与配置
 	private const string ENTITY = "Reporting.Running";

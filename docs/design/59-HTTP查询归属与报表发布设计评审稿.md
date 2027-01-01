@@ -94,7 +94,7 @@
 | 当前代码或设计 | 对本次决策的影响 |
 |---|---|
 | [DataCommandBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Metadata/DataCommandBase.cs)、[DataUtility.Qualify](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataUtility.cs) | 命令的 Namespace、Name、QualifiedName 可以独立于连接存在。限定名只表示逻辑操作 |
-| [DataAccessProviderBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessProviderBase.cs) 与 [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) | 连接与访问器由宿主选择。报表发布需要更严格的来源身份和修订约束，缺失时不能寻找默认连接 |
+| [DataAccessorProviderBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessorProviderBase.cs) 与 [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) | 连接与访问器由宿主选择。报表发布需要更严格的来源身份和修订约束，缺失时不能寻找默认连接 |
 | [Mapping.Loader](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Mapping.cs) 与 [MetadataFileLoader](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Metadata/Profiles/MetadataFileLoader.cs) | 借鉴解析和注册分工。工作区的命令集由受信清单组装，避免把权限不同的来源混进全局命令字典 |
 | [IAuthorizer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IAuthorizer.cs) 与 [IPrivilegeEvaluator](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilegeEvaluator.cs) | 可以将操作、当前身份和必要资源标识交给现有鉴权体系。读取哪些区域和门店继续由业务入口落实 |
 | [DataSourceDefinition](../../core/src/Definitions/DataSourceDefinition.cs)、[DatasetBinding](../../core/src/Definitions/DatasetBinding.cs)、[QueryRequest.Command](../../core/src/Definitions/QueryRequest.cs) | 已能表达本地来源、直接命令与固定共享入口。无需添加 HttpRequest 绑定分支或让报表持有 Mapping |

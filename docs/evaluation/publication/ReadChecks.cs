@@ -38,7 +38,7 @@ internal static class ReadChecks
 		const string NAME = "ReadReview";
 		var file = Path.Combine(Path.GetTempPath(), $"repository-{Guid.NewGuid():N}.db");
 		var loader = new MetadataFileLoader(directory);
-		Mapping.Loaders.Add(loader);
+		var mapping = new Mapping.LoaderCollection(loader).GetMapping();
 
 		try
 		{
@@ -91,15 +91,13 @@ internal static class ReadChecks
 				settings = Zongsoft.Data.PostgreSql.Configuration.PostgreSqlConnectionSettingsDriver.Instance.GetSettings(NAME, source);
 			}
 
-			var access = DataAccessProvider.Instance.GetAccessor(NAME, new DataAccessOptions([settings]));
+			var access = DataAccessorProvider.Instance.GetAccessor(NAME, new DataAccessOptions([settings], mapping: mapping));
 			await using var owner = (IAsyncDisposable)access;
 			using var repository = new ReportRepository(access, string.Empty, "reader");
 			await VerifyAsync(repository, trace, new Fixture(connection, dialect));
 		}
 		finally
 		{
-			Mapping.Loaders.Remove(loader);
-
 			if(dialect == "sqlite")
 				File.Delete(file);
 		}

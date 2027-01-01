@@ -50,7 +50,7 @@ internal sealed class CatalogRegistration : IServiceRegistration
 		{
 			var probe = provider.GetRequiredService<ScopeProbe>();
 			probe.ObserveRead();
-			return new ReportRepository(provider.GetRequiredService<IDataAccess>(), string.Empty, "compiler");
+			return new ReportRepository(provider.GetRequiredService<IDataAccessor>(), string.Empty, "compiler");
 		});
 	}
 }

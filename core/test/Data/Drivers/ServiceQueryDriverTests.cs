@@ -216,7 +216,7 @@ public class ServiceQueryDriverTests
 
 	private sealed class Service : DataServiceBase<Row>
 	{
-		internal Service() : base("Rows", new Provider()) => this.DataAccess = DispatchProxy.Create<IDataAccess, Access>();
+		internal Service() : base("Rows", new Provider()) => this.Accessor = DispatchProxy.Create<IDataAccessor, Access>();
 
 		public override ClaimsPrincipal Principal => (ClaimsPrincipal)Thread.CurrentPrincipal!;
 		internal List<string> Events { get; } = [];

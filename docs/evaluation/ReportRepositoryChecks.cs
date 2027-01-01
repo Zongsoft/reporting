@@ -43,7 +43,7 @@ if(!provider && args.Length > 0 && args.Single() != "named")
 var file = Path.Combine(Path.GetTempPath(), $"publication-{Guid.NewGuid():N}.db");
 var connection = new SqliteConnectionStringBuilder { DataSource = file, Pooling = false, ForeignKeys = true }.ToString();
 var loader = new MetadataFileLoader(directory);
-Mapping.Loaders.Add(loader);
+var mapping = new Mapping.LoaderCollection(loader).GetMapping();
 
 try
 {
@@ -57,7 +57,7 @@ try
 
 	var settings = Zongsoft.Data.SQLite.Configuration.SQLiteConnectionSettingsDriver.Instance.GetSettings("PublicationProbe",
 		$"DataSource={file};Pooling=false;PRAGMA:foreign_keys=ON;Default Timeout=10");
-	var data = DataAccessProvider.Instance.GetAccessor("PublicationProbe", new DataAccessOptions([settings]));
+	var data = DataAccessorProvider.Instance.GetAccessor("PublicationProbe", new DataAccessOptions([settings], mapping: mapping));
 	await using var owner = (IAsyncDisposable)data;
 	using var store = new ReportRepository(data, connection, "author") { UseBaseline = args.Length == 0 };
 	using var other = new ReportRepository(data, connection, "another");
@@ -69,7 +69,6 @@ try
 }
 finally
 {
-	Mapping.Loaders.Remove(loader);
 	File.Delete(file);
 }
 

@@ -38,7 +38,7 @@ internal static class ProviderChecks
 	private const string REPORT = "sales";
 	private static readonly TimeSpan _limit = TimeSpan.FromSeconds(10);
 
-	public static async Task RunAsync(IDataAccess data, IReportRepository writer, ReadTrace trace)
+	public static async Task RunAsync(IDataAccessor data, IReportRepository writer, ReadTrace trace)
 	{
 		var workspace = Guid.NewGuid();
 		var file = new FileReportDescriptor(Path.GetFullPath("core/test/Definitions/Examples/stores.rptx"));
@@ -81,7 +81,7 @@ internal static class ProviderChecks
 		Console.WriteLine($"PASS shutdown, scopes={log.Created}, disposed={log.Disposed}, duplicates={log.RepeatedDisposals}");
 	}
 
-	private static async Task VerifyOtherHostAsync(IDataAccess data, Guid workspace, ReportPlanProvider.Result earlier, ReportPlanProvider first)
+	private static async Task VerifyOtherHostAsync(IDataAccessor data, Guid workspace, ReportPlanProvider.Result earlier, ReportPlanProvider first)
 	{
 		var log = new ScopeLog();
 		var services = new ServiceCollection();

@@ -9,9 +9,9 @@
 		<PackageReference Include="Microsoft.Data.Sqlite" />
 		<PackageReference Include="Zongsoft.Data" />
 		<PackageReference Include="Zongsoft.Data.SQLite" />
-		<PackageVersion Include="Zongsoft.Data.MySql" Version="8.1.0" />
+		<PackageVersion Include="Zongsoft.Data.MySql" Version="8.4.0" />
 		<PackageReference Include="Zongsoft.Data.MySql" />
-		<PackageVersion Include="Zongsoft.Data.PostgreSql" Version="2.1.0" />
+		<PackageVersion Include="Zongsoft.Data.PostgreSql" Version="2.4.0" />
 		<PackageReference Include="Zongsoft.Data.PostgreSql" />
 	</ItemGroup>
 </Project>

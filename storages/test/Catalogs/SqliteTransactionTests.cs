@@ -39,9 +39,8 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 	#region 私有变量
 	private readonly Guid _workspace = Guid.NewGuid();
 	private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory("reporting-transactions-");
-	private readonly List<string> _commands = [];
+	private readonly Mapping _mapping = new();
 	private bool _driver;
-	private bool _entity;
 	#endregion
 
 	#region 准备与清理
@@ -68,23 +67,15 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 		}
 
 		using var schema = Open("Reporting.mapping");
-		_entity = Mapping.Entities.TryAdd(MetadataFile.Load(schema).Entities["Reporting.DataSource"]);
+		_mapping.Entities.Add(MetadataFile.Load(schema).Entities["Reporting.DataSource"]);
 
 		using var mapping = Open("Transactions.mapping");
 		foreach(var item in MetadataFile.Load(mapping).Commands)
-		{
-			Mapping.Commands.Add(item);
-			_commands.Add(item.QualifiedName);
-		}
+			_mapping.Commands.Add(item);
 	}
 
 	public ValueTask DisposeAsync()
 	{
-		foreach(var name in _commands)
-			Mapping.Commands.Remove(name);
-
-		if(_entity)
-			Mapping.Entities.Remove("Reporting.DataSource");
 		if(_driver)
 			DataEnvironment.Drivers.Remove(SQLiteDriver.Instance);
 
@@ -100,7 +91,7 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 	public async Task RepositoryAndNamedCommandsShareOnePhysicalTransaction(bool commit)
 	{
 		var token = TestContext.Current.CancellationToken;
-		await using var access = CreateAccess(this.FilePath);
+		await using var access = this.CreateAccess(this.FilePath);
 		var repository = new DataSourceRepository(access);
 		Assert.Null(Transaction.Current);
 
@@ -112,10 +103,10 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 			Assert.Null(await this.InspectAsync(this.FilePath, token));
 
 			var expected = commit ? TransactionStatus.Committed : TransactionStatus.Aborted;
-			var completion = commit ? await transaction.CommitAsync(token) : await transaction.RollbackAsync(token);
-			Assert.Equal(expected, completion.Status);
-			Assert.Equal(expected, Assert.Single(completion.Enlistments).Status);
-			Assert.False(completion.HasFailures);
+			await (commit ? transaction.CommitAsync(token) : transaction.RollbackAsync(token));
+			Assert.Equal(expected, transaction.Context.Status);
+			Assert.True(transaction.Context.IsEnlisted);
+			Assert.True(transaction.Context.IsCompleted);
 		}
 
 		Assert.Null(Transaction.Current);
@@ -130,7 +121,7 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 	public async Task StrictBindingFailureRollsBackTheEarlierInsert(string reason)
 	{
 		var token = TestContext.Current.CancellationToken;
-		await using var access = CreateAccess(this.FilePath);
+		await using var access = this.CreateAccess(this.FilePath);
 		Parameter[] key = [new("WorkspaceId", _workspace.ToString("N")), new("SourceId", "orders"), new("Expected", "MySql")];
 		Parameter[] parameters = reason switch
 		{
@@ -145,7 +136,8 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 			await new DataSourceRepository(access).AddAsync(_workspace, new() { SourceId = "orders", Driver = "MySql" }, token);
 			await Assert.ThrowsAnyAsync<ArgumentException>(() =>
 				access.ExecuteAsync(CHANGE, parameters, new DataExecuteOptions { Strict = true }, token).AsTask());
-			Assert.Equal(TransactionStatus.Aborted, (await transaction.RollbackAsync(token)).Status);
+			await transaction.RollbackAsync(token);
+			Assert.Equal(TransactionStatus.Aborted, transaction.Context.Status);
 		}
 
 		Assert.Null(await this.InspectAsync(this.FilePath, token));
@@ -155,7 +147,7 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 	public async Task IndependentWriterMustRetryAndRecheckItsConditionAfterTheLockIsReleased()
 	{
 		var token = TestContext.Current.CancellationToken;
-		await using var access = CreateAccess(this.FilePath);
+		await using var access = this.CreateAccess(this.FilePath);
 		await new DataSourceRepository(access).AddAsync(_workspace, new() { SourceId = "orders", Driver = "MySql" }, token);
 
 		await using var contender = Connect(this.FilePath);
@@ -174,7 +166,8 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 			Assert.Equal("MySql", await this.InspectAsync(this.FilePath, token));
 			var error = await Assert.ThrowsAsync<SqliteException>(() => command.ExecuteNonQueryAsync(token));
 			Assert.Equal(5, error.SqliteErrorCode); // SQLITE_BUSY
-			Assert.Equal(TransactionStatus.Committed, (await transaction.CommitAsync(token)).Status);
+			await transaction.CommitAsync(token);
+			Assert.Equal(TransactionStatus.Committed, transaction.Context.Status);
 		}
 
 		Assert.Equal(0, await command.ExecuteNonQueryAsync(token));
@@ -189,20 +182,21 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 		var token = TestContext.Current.CancellationToken;
 		var backup = Path.Combine(_directory.FullName, "backup.db");
 		var restored = Path.Combine(_directory.FullName, "restored.db");
-		await using var access = CreateAccess(this.FilePath);
+		await using var access = this.CreateAccess(this.FilePath);
 		await new DataSourceRepository(access).AddAsync(_workspace, new() { SourceId = "orders", Driver = "MySql" }, token);
 
 		await using(var transaction = new Transaction())
 		{
 			Assert.Equal(1, await this.ChangeAsync(access, "MySql", "SQLite", token));
 			await CopyAsync(this.FilePath, backup, token);
-			Assert.Equal(TransactionStatus.Committed, (await transaction.CommitAsync(token)).Status);
+			await transaction.CommitAsync(token);
+			Assert.Equal(TransactionStatus.Committed, transaction.Context.Status);
 		}
 
 		await CopyAsync(backup, restored, token);
 		Assert.Equal("SQLite", await this.InspectAsync(this.FilePath, token));
 		Assert.Equal("MySql", await this.InspectAsync(restored, token));
-		await using var recovered = CreateAccess(restored);
+		await using var recovered = this.CreateAccess(restored);
 		Assert.Equal("MySql", await this.ReadAsync(recovered, token));
 	}
 	#endregion
@@ -218,18 +212,18 @@ public sealed class SqliteTransactionTests : IAsyncLifetime
 		DefaultTimeout = 2,
 	}.ToString());
 
-	private static DataAccess CreateAccess(string file)
+	private DataAccessor CreateAccess(string file)
 	{
 		const string NAME = "ReportingTransactions";
 		var settings = SQLiteConnectionSettingsDriver.Instance.GetSettings(NAME, $"DataSource={file};Pooling=false;Mode=ReadWrite");
-		return DataAccessProvider.Instance.Create(NAME, new DataAccessOptions([settings]));
+		return DataAccessorProvider.Instance.Create(NAME, new DataAccessOptions([settings], mapping: _mapping));
 	}
 
-	private ValueTask<int> ChangeAsync(IDataAccess access, string expected, string driver, CancellationToken cancellation) =>
+	private ValueTask<int> ChangeAsync(IDataAccessor access, string expected, string driver, CancellationToken cancellation) =>
 		access.ExecuteAsync(CHANGE, [new("WorkspaceId", _workspace.ToString("N")), new("SourceId", "orders"),
 			new("Expected", expected), new("Driver", driver)], new DataExecuteOptions { Strict = true }, cancellation);
 
-	private ValueTask<object> ReadAsync(IDataAccess access, CancellationToken cancellation) =>
+	private ValueTask<object> ReadAsync(IDataAccessor access, CancellationToken cancellation) =>
 		access.ExecuteScalarAsync(READ, [new("WorkspaceId", _workspace.ToString("N")), new("SourceId", "orders")],
 			new DataExecuteOptions { Strict = true }, cancellation);
 

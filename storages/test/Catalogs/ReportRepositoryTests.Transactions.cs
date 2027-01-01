@@ -37,20 +37,19 @@ partial class ReportRepositoryTests
 	{
 		var token = TestContext.Current.CancellationToken;
 		var original = new InvalidOperationException();
-		var rollback = new IOException();
 
 		await using var access = this.CreateAccess();
 		var repository = new ReportRepository(access, ACTOR);
 
-		access.Executed += (_, args, _) =>
+		access.Executed += async (_, args, cancellation) =>
 		{
 			if(args.Context.Name == "Reporting.Catalog.CreateDraft")
 			{
-				Assert.True(Transaction.Current.Context.Enlist(new FaultedParticipant(rollback)));
+				var context = Assert.IsAssignableFrom<IDataAccessContext>(args.Context);
+				var transaction = Assert.IsAssignableFrom<System.Data.Common.DbTransaction>(context.Session.Transaction);
+				await transaction.RollbackAsync(cancellation);
 				throw original;
 			}
-
-			return default;
 		};
 
 		var failure = await Assert.ThrowsAsync<OperationException>(() =>
@@ -58,7 +57,7 @@ partial class ReportRepositoryTests
 
 		Assert.Equal("ReportCommitUndetermined", failure.Reason);
 		var errors = Assert.IsType<AggregateException>(failure.InnerException).Flatten().InnerExceptions;
-		Assert.Collection(errors, error => Assert.Same(original, error), error => Assert.Same(rollback, error));
+		Assert.Collection(errors, error => Assert.Same(original, error), error => Assert.IsType<InvalidOperationException>(error));
 		Assert.Null(Transaction.Current);
 		await using var reader = this.CreateAccess();
 		Assert.Null(await new ReportRepository(reader, ACTOR).GetDraftAsync(_workspace, REPORT, token));
@@ -75,8 +74,8 @@ partial class ReportRepositoryTests
 		}).Build();
 
 		var services = new ServiceCollection();
-		var provider = new DataAccessProvider();
-		services.AddSingleton<IDataAccessProvider>(provider);
+		var provider = new DataAccessorProvider();
+		services.AddSingleton<IDataAccessorProvider>(provider);
 		services.AddScoped(_ => new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, ACTOR)], "host")));
 		new StorageRegistration().Register(services, options);
 		await using var host = services.BuildServiceProvider(validateScopes: true);
@@ -121,7 +120,8 @@ partial class ReportRepositoryTests
 			await Assert.ThrowsAsync<InvalidOperationException>(() => ((IReportAuditRepository)repository).GetAsync(_workspace, REPORT, 1, token).AsTask());
 			await Assert.ThrowsAsync<InvalidOperationException>(() => repository.SaveAsync(_workspace, REPORT, 1, new Source("unused.rptj"), token).AsTask());
 			Assert.Same(transaction, Transaction.Current);
-			Assert.Empty((await transaction.RollbackAsync(token)).Enlistments);
+			await transaction.RollbackAsync(token);
+			Assert.False(transaction.Context.IsEnlisted);
 		}
 
 		Assert.Null(Transaction.Current);
@@ -145,11 +145,11 @@ partial class ReportRepositoryTests
 			{
 				if(afterCommit)
 				{
-					Transaction.Current.Context.Completed += (_, _, _) =>
+					Transaction.Current.OnCommitted(() =>
 					{
 						source.Cancel();
 						throw new InvalidOperationException();
-					};
+					});
 				}
 				else
 					source.Cancel();
@@ -175,11 +175,5 @@ partial class ReportRepositoryTests
 		Assert.Equal(afterCommit, await reader.FindAsync(request, token) != null);
 		Assert.Equal(afterCommit, await reader.GetPublicationAsync(_workspace, REPORT, token) != null);
 		Assert.Equal(afterCommit, await ((IReportAuditRepository)reader).GetAsync(_workspace, REPORT, 1, token) != null);
-	}
-
-	private sealed class FaultedParticipant(Exception error) : IEnlistment
-	{
-		public ValueTask<EnlistmentResult> OnEnlistAsync(EnlistmentContext context, CancellationToken cancellation = default) =>
-			ValueTask.FromException<EnlistmentResult>(error);
 	}
 }

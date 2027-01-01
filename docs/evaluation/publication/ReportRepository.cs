@@ -25,7 +25,7 @@ using Zongsoft.Data;
 using Zongsoft.Reporting;
 using static ReportPublisher;
 
-internal sealed partial class ReportRepository(IDataAccess data, string connection, string actorId) : IReportRepository, IDisposable
+internal sealed partial class ReportRepository(IDataAccessor data, string connection, string actorId) : IReportRepository, IDisposable
 {
 	#region 观测与故障注入
 	private bool _closed;

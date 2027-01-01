@@ -25,13 +25,13 @@ namespace Zongsoft.Reporting.Storages.Catalogs;
 public sealed partial class ReportRepository : ReportRepositoryBase, IReportAuditRepository
 {
 	#region 私有字段
-	private readonly IDataAccess _accessor;
+	private readonly IDataAccessor _accessor;
 	private readonly string _actorId;
 	#endregion
 
 	#region 构造函数
 	/// <summary>借用指向同一个权威库的访问器。宿主负责访问授权和访问器的生命周期。</summary>
-	public ReportRepository(IDataAccess accessor, string actorId)
+	public ReportRepository(IDataAccessor accessor, string actorId)
 	{
 		ArgumentNullException.ThrowIfNull(accessor);
 		ValidateActor(actorId);
@@ -88,13 +88,13 @@ public sealed partial class ReportRepository : ReportRepositoryBase, IReportAudi
 	{
 		CheckScope(cancellation);
 		await using var transaction = new Transaction();
-		TransactionCompletion? completion;
+		var completion = transaction.Context;
 		T? candidate = null;
 
 		try
 		{
 			candidate = await write(cancellation);
-			completion = await transaction.CommitAsync(cancellation);
+			await transaction.CommitAsync(cancellation);
 		}
 		catch(Exception error)
 		{
@@ -103,12 +103,12 @@ public sealed partial class ReportRepository : ReportRepositoryBase, IReportAudi
 			{
 				try
 				{
-					completion = await transaction.RollbackAsync(error);
+					await transaction.RollbackAsync(error);
 				}
 				catch(Exception rollback)
 				{
 					// RollbackAsync(error) 已经把原始异常和回滚故障合并。
-					throw Decision(transaction.Context.Completion, rollback);
+					throw Decision(completion, rollback);
 				}
 
 				if(completion.Status == TransactionStatus.Aborted && error is OperationCanceledException or
@@ -119,27 +119,26 @@ public sealed partial class ReportRepository : ReportRepositoryBase, IReportAudi
 			}
 
 			// 终结通知异常不推翻已确认的物理提交。
-			completion = transaction.Context.Completion;
 			if(!Committed(completion))
 				throw Decision(completion, error);
 		}
 
 		if(candidate == null || !Committed(completion))
-			throw Decision(completion, completion?.Exception);
+			throw Decision(completion, null);
 
 		return candidate;
 	}
 
-	private static bool Committed(TransactionCompletion? completion) => completion is
+	private static bool Committed(TransactionContext completion) => completion is
 	{
-		IsRoot: true,
+		Parent: null,
 		Status: TransactionStatus.Committed,
-		Enlistments: [{ Status: TransactionStatus.Committed }],
+		IsEnlisted: true,
 	};
 
-	private static OperationException Decision(TransactionCompletion? completion, Exception? error)
+	private static OperationException Decision(TransactionContext completion, Exception? error)
 	{
-		var reason = completion is { IsRoot: true, Status: TransactionStatus.Aborted } ? "ReportCommitAborted" : "ReportCommitUndetermined";
+		var reason = completion is { Parent: null, Status: TransactionStatus.Aborted } ? "ReportCommitAborted" : "ReportCommitUndetermined";
 		return new OperationException(reason, string.Format(Properties.Resources.Catalog_Decision_Message, reason), error);
 	}
 	#endregion

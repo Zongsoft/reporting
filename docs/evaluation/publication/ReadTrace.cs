@@ -26,7 +26,7 @@ using System.Diagnostics.CodeAnalysis;
 
 using Zongsoft.Data.Common;
 
-// 只包装隔离进程中交给 IDataAccess 的驱动。写入连接与 DDL 不计入读命令。
+// 只包装隔离进程中交给 IDataAccessor 的驱动。写入连接与 DDL 不计入读命令。
 public class ReadTrace : DispatchProxy
 {
 	#region 驱动代理

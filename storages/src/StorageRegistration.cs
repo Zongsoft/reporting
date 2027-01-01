@@ -50,7 +50,7 @@ internal sealed class StorageRegistration : IServiceRegistration
 			if(driver != "SQLite")
 				throw new NotSupportedException(Properties.Resources.Catalog_Unsupported_Message);
 
-			var accessor = GetAccessor(provider.GetRequiredService<IDataAccessProvider>(), driver, options["Reporting:Storage:Connection"]);
+			var accessor = GetAccessor(provider.GetRequiredService<IDataAccessorProvider>(), driver, options["Reporting:Storage:Connection"]);
 			return new Catalogs.ReportRepository(accessor, actorId);
 		});
 
@@ -80,7 +80,7 @@ internal sealed class StorageRegistration : IServiceRegistration
 			if(driver == "memory")
 				return new MemoryDataSourceRepository();
 
-			var accessor = GetAccessor(provider.GetRequiredService<IDataAccessProvider>(), driver, options["Reporting:Storage:Connection"]);
+			var accessor = GetAccessor(provider.GetRequiredService<IDataAccessorProvider>(), driver, options["Reporting:Storage:Connection"]);
 			return new DataSourceRepository(accessor);
 		});
 	}
@@ -108,7 +108,7 @@ internal sealed class StorageRegistration : IServiceRegistration
 		_ => throw new InvalidOperationException(Properties.Resources.Storage_InvalidDriver_Message),
 	};
 
-	private static IDataAccess GetAccessor(IDataAccessProvider provider, string driverName, string? connection)
+	private static IDataAccessor GetAccessor(IDataAccessorProvider provider, string driverName, string? connection)
 	{
 		if(!ConnectionSettings.Drivers.TryGetValue(driverName, out var driver))
 			throw new InvalidOperationException(Properties.Resources.Storage_DriverUnavailable_Message);

@@ -19,7 +19,7 @@ using Zongsoft.Reporting.Data;
 
 namespace Zongsoft.Reporting.Storages;
 
-internal sealed class DataSourceRepository(IDataAccess accessor) : DataSourceRepositoryBase
+internal sealed class DataSourceRepository(IDataAccessor accessor) : DataSourceRepositoryBase
 {
 	private const string ENTITY = "Reporting.DataSource";
 
